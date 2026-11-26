@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1d3433">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mon agence">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Agence hors ligne · Patrice Gras</title>
+<style>
+:root{--bg:#f6f7f6;--surface:#fff;--ink:#18211f;--muted:#5b6865;--line:#dde3e1;--slate:#1d3433;--slate-ink:#eef3f1;--gold:#d9a521;--gold-ink:#1d1a10;--accent:#1f6f63;--soft:#eaf1ef;--crit:#b4412f;--warn:#b7791f;--good:#2f7d4f;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1514;--surface:#161e1d;--ink:#e7eeec;--muted:#9aaba7;--line:#2a3634;--slate:#14302d;--soft:#1c2a28;--accent:#5cc2b0;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+header{background:var(--slate);color:var(--slate-ink);padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px));position:sticky;top:0;z-index:5}
+header b{font-size:1.05rem}header small{display:block;opacity:.75;font-size:.75rem}
+.wrap{max-width:720px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));display:grid;gap:14px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav button{background:none;border:0;padding:10px 2px;font:600 .72rem system-ui;color:var(--muted)}
+nav button[aria-selected="true"]{color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+nav button span{display:block;font-size:1.2rem}
+h2{margin:0;font-size:1.25rem}h3{margin:0;font-size:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:10px}
+label{display:grid;gap:4px;font-size:.82rem;font-weight:600;color:var(--muted)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px;width:100%}
+textarea{min-height:5rem}
+button.b{font:inherit;font-weight:600;border-radius:10px;border:1px solid transparent;padding:11px 14px;background:var(--gold);color:var(--gold-ink)}
+button.g{background:transparent;border-color:var(--line);color:var(--ink)}
+button.s{padding:7px 10px;font-size:.85rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:6px}
+.who{font-weight:600}.meta{font-size:.82rem;color:var(--muted);white-space:pre-wrap}
+.pill{font-size:.72rem;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--soft);justify-self:start}
+.late{background:var(--crit);color:#fff}.today{background:var(--warn);color:#1d1a10}.done{background:var(--good);color:#fff}
+.big{font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums}
+.note{font-size:.8rem;color:var(--muted)}
+.empty{color:var(--muted);border:1px dashed var(--line);border-radius:10px;padding:12px;font-size:.9rem}
+.banner{background:var(--soft);border-radius:10px;padding:10px;font-size:.85rem}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:10px;font-weight:600;z-index:9}
+[hidden]{display:none!important}
+@media (max-width:420px){.g2{grid-template-columns:1fr}}
+
+body.locked main,body.locked nav,body.locked header{display:none!important}
+#lock{position:fixed;inset:0;z-index:50;background:var(--slate);color:var(--slate-ink);display:flex;align-items:center;justify-content:center;padding:24px}
+#lock .lk{max-width:360px;width:100%;text-align:center}
+#lock h2{margin:0 0 6px}#lock p{color:#c9d6d3;margin:0 0 18px}
+#lock input{font-size:24px;letter-spacing:8px;text-align:center;width:100%;padding:12px;border-radius:10px;border:1px solid #3b5552;background:#12302d;color:#fff;margin:10px 0}
+#lock .err{color:#ffb4a6;min-height:1.4em}
+#lock button{width:100%;margin-top:8px}#lock button.g{color:#fff;border-color:#6f8c88;background:transparent}
+</style>
+</head>
+<body>
+<header><b>Agence hors ligne</b><small>Patrice Gras · conseiller immobilier SAFTI · fonctionne sans réseau</small></header>
+
+<main class="wrap" id="v-jour">
+  <div class="banner" id="save-state"></div>
+  <div class="card">
+    <h2>Aujourd'hui</h2>
+    <div class="list" id="todo"></div>
+  </div>
+  <form class="card" id="call-form">
+    <h3>Appel ou demande reçue</h3>
+    <div class="g2">
+      <label>Nom<input id="cf-name" required></label>
+      <label>C'est un<select id="cf-type"><option>Vendeur</option><option>Acquéreur</option></select></label>
+      <label>Commune<input id="cf-commune"></label>
+      <label>Venu par<select id="cf-source"><option>Fiche Google</option><option>Publicité Facebook ou Instagram</option><option>Courrier aux voisins</option><option>Appel sur un de mes biens</option><option>Mon répertoire</option><option>Notaire</option><option>Courtier</option><option>Annonce de particulier</option><option>Vidéo ou réseaux</option><option>Permanence ou portes ouvertes</option><option>SAFTI</option><option>Autre</option></select></label>
+    </div>
+    <label>Téléphone ou note<input id="cf-notes"></label>
+    <button class="b" type="submit">+ Enregistrer l'appel</button>
+  </form>
+</main>
+
+<main class="wrap" id="v-contacts" hidden>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h2>Contacts</h2><select id="filter" style="width:auto"><option value="">Toutes les étapes</option></select></div>
+    <input id="search" placeholder="Rechercher un nom, une commune" aria-label="Rechercher">
+    <div id="all" style="display:grid;gap:8px"></div>
+  </div>
+  <form class="card" id="add-form">
+    <h3>Nouveau contact</h3>
+    <div class="g2">
+      <label>Nom<input id="a-name" required></label>
+      <label>Type<select id="a-type"><option>Vendeur</option><option>Acquéreur</option><option>Partenaire</option><option>Professionnel</option><option>Institution</option></select></label>
+      <label>Commune<input id="a-commune"></label>
+      <label>Téléphone<input id="a-phone" inputmode="tel"></label>
+    </div>
+    <label>Notes<input id="a-notes"></label>
+    <button class="b" type="submit">Ajouter</button>
+  </form>
+</main>
+
+<main class="wrap" id="v-estim" hidden>
+  <div class="card">
+    <h2>Estimation rapide</h2>
+    <div class="g2">
+      <label>Commune<select id="e-commune"></select></label>
+      <label>Type<select id="e-type"><option value="m">Maison</option><option value="a">Appartement</option></select></label>
+      <label>Surface (m²)<input id="e-surface" type="number" value="110" inputmode="numeric"></label>
+      <label>État<select id="e-etat"><option value="0.78">À rénover</option><option value="0.93">Correct</option><option value="1" selected>Bon état</option><option value="1.1">Refait à neuf</option></select></label>
+    </div>
+    <div class="big" id="e-out">—</div>
+    <p class="note" id="e-src"></p>
+  </div>
+  <form class="card" id="visit-form">
+    <h2>Fiche de visite d'estimation</h2>
+    <p class="note">Remplis-la chez le vendeur. Au retour en zone couverte, l'assistant Estimateur en fera l'avis de valeur.</p>
+    <div class="g2">
+      <label>Vendeur<input id="vf-name" required></label>
+      <label>Commune et adresse<input id="vf-addr"></label>
+      <label>Surface habitable (m²)<input id="vf-surf" type="number" inputmode="numeric"></label>
+      <label>Terrain (m²)<input id="vf-terrain" type="number" inputmode="numeric"></label>
+      <label>Pièces et chambres<input id="vf-pieces"></label>
+      <label>Année, construction<input id="vf-annee"></label>
+      <label>DPE et GES<input id="vf-dpe"></label>
+      <label>Chauffage<input id="vf-chauf"></label>
+    </div>
+    <label>Atouts<textarea id="vf-plus"></textarea></label>
+    <label>Défauts, travaux à prévoir<textarea id="vf-moins"></textarea></label>
+    <div class="g2">
+      <label>Prix espéré par le vendeur<input id="vf-prix"></label>
+      <label>Délai et motif de la vente<input id="vf-delai"></label>
+    </div>
+    <label>Autres notes<textarea id="vf-notes"></textarea></label>
+    <button class="b" type="submit">Enregistrer la visite</button>
+  </form>
+  <div class="card"><h3>Visites enregistrées</h3><div id="visits" style="display:grid;gap:8px"></div></div>
+</main>
+
+<main class="wrap" id="v-textes" hidden>
+  <div class="card">
+    <h2>Textes prêts</h2>
+    <p class="note">Remplace les crochets, puis copie. Rien n'est envoyé par l'application.</p>
+    <div id="texts" style="display:grid;gap:10px"></div>
+  </div>
+</main>
+
+<main class="wrap" id="v-sync" hidden>
+  <div class="card" id="lock-card">
+    <h2>Verrouillage</h2>
+    <p class="note" id="lock-status"></p>
+    <div id="lock-setup">
+      <label>Choisis un code de secours (4 à 8 chiffres)<input id="ls-pin1" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8"></label>
+      <label>Retape le code<input id="ls-pin2" type="password" inputmode="numeric" autocomplete="new-password" maxlength="8"></label>
+      <button class="b" type="button" id="ls-save">Activer le verrouillage</button>
+    </div>
+    <div id="lock-on" hidden>
+      <button class="b" type="button" id="ls-faceid">Activer Face ID</button>
+      <button class="b g" type="button" id="ls-now">Verrouiller maintenant</button>
+      <button class="b g" type="button" id="ls-off">Désactiver le verrouillage</button>
+    </div>
+    <p class="note" id="lock-msg" role="status"></p>
+  </div>
+  <div class="card">
+    <h2>Synchroniser</h2>
+    <p class="note">Tout ce que tu saisis est gardé sur cet iPad, même sans réseau. Quand tu retrouves du réseau, fais passer tes saisies dans ton agence en ligne, et inversement.</p>
+    <h3>1. De l'iPad vers l'agence en ligne</h3>
+    <button class="b" type="button" id="exp-file">Enregistrer un fichier de sauvegarde</button>
+    <button class="b g" type="button" id="exp-copy">Copier le code de synchronisation</button>
+    <p class="note">Puis, dans l'agence en ligne : onglet Contacts, « Importer depuis l'iPad ».</p>
+    <h3>2. De l'agence en ligne vers l'iPad</h3>
+    <label>Choisir le fichier exporté depuis l'agence en ligne<input type="file" id="imp-file" accept=".json,application/json,text/plain"></label>
+    <label>Ou coller le code<textarea id="imp-text" placeholder="Colle ici le code copié"></textarea></label>
+    <button class="b g" type="button" id="imp-go">Importer</button>
+    <p class="note" id="sync-state"></p>
+  </div>
+  <div class="card">
+    <h3>Ce qui marche sans réseau</h3>
+    <p class="meta">Contacts, relances automatiques, appels reçus, estimation rapide, fiche de visite, checklist de mandat, textes prêts.
+
+Ce qui demande du réseau : les 20 équipiers IA, Gmail, Google Agenda, et la synchronisation avec l'agence en ligne.</p>
+  </div>
+</main>
+
+<nav role="tablist" aria-label="Sections">
+  <button data-v="jour" aria-selected="true"><span>◎</span>Aujourd'hui</button>
+  <button data-v="contacts" aria-selected="false"><span>☰</span>Contacts</button>
+  <button data-v="estim" aria-selected="false"><span>⌂</span>Estimer</button>
+  <button data-v="textes" aria-selected="false"><span>✎</span>Textes</button>
+  <button data-v="sync" aria-selected="false"><span>⇅</span>Synchro</button>
+</nav>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const KEY="agence-hors-ligne-v1";
+const STAGES=["Nouveau","À qualifier","RDV estimation","Mandat signé","Vendu"];
+const CADENCE={"Nouveau":2,"À qualifier":7,"RDV estimation":1,"Mandat signé":7,"Vendu":7};
+const CHECK=["Mandat signé dans l'outil SAFTI","Diagnostics reçus (DPE, amiante, électricité…)","Photos faites","Annonce validée et diffusée par SAFTI","Post réseaux et fiche Google publiés","Point vendeur hebdomadaire planifié","Acheteurs du fichier prévenus"];
+const MARKET=[["Vitré",3082,2639,"Square Habitat, octobre 2026"],["Châteaubourg",2724,2851,"Square Habitat, juillet 2026"],["Argentré-du-Plessis",2440,2151,"Square Habitat, juillet 2026"],["Fougères",2295,1763,"Square Habitat, octobre 2026"],["La Guerche-de-Bretagne",1515,1355,"PAP, septembre 2026"],["Saint-M'Hervé",null,null,""]];
+const TEXTS=[
+ ["SMS : prise de rendez-vous d'estimation","Bonjour [Prénom], c'est Patrice Gras, conseiller immobilier SAFTI. Suite à votre demande, je vous propose de passer estimer votre bien à [Commune]. Seriez-vous disponible [jour] à [heure] ? Belle journée"],
+ ["SMS : demande d'avis Google","Bonjour [Prénom], merci pour votre confiance. Si mon accompagnement vous a été utile, un avis Google m'aiderait beaucoup : [lien]. Belle journée, Patrice"],
+ ["SMS : relance après estimation","Bonjour [Prénom], c'est Patrice. Je repensais à votre maison à [Commune]. Une maison proche vient de se vendre, ce qui précise votre prix. Voulez-vous que je vous envoie l'analyse ?"],
+ ["Question à chaque acheteur","Avant de chercher, avez-vous un bien à vendre ? Si oui, je peux vous en donner la valeur gratuitement, pour caler votre budget."],
+ ["Courrier aux voisins","Madame, Monsieur,\n\nJe suis chargé de la vente d'une maison dans votre rue, à [Commune]. Je reçois des acheteurs qui n'ont pas encore trouvé et qui cherchent dans votre quartier.\n\nSi vous envisagez de vendre dans les prochains mois, je vous offre un avis de valeur précis, sans engagement.\n\nPatrice Gras, conseiller immobilier SAFTI\n[lien vers ma page SAFTI]"],
+ ["Invitation portes ouvertes aux voisins","Bonjour, avant sa mise en vente au public, je vous invite à visiter la maison du [adresse] le samedi [date] de 10 h à 12 h. Une bonne occasion de voir les prix de votre quartier. Patrice Gras, conseiller immobilier SAFTI"]
+];
+let D={contacts:[],visits:[],savedAt:null,syncedAt:null};
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const today=()=>new Date().toISOString().slice(0,10);
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)};
+const fmt=n=>n.toLocaleString("fr-FR");
+let storageOk=true;
+function load(){try{const r=localStorage.getItem(KEY);if(r)D={...D,...JSON.parse(r)}}catch(e){storageOk=false}}
+function save(){D.savedAt=new Date().toISOString();try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){storageOk=false}renderBanner()}
+function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,2200)}
+function renderBanner(){
+  const n=D.contacts.filter(c=>c.dirty).length+D.visits.filter(v=>!v.synced).length;
+  $("save-state").textContent=(storageOk?"Enregistré sur cet iPad.":"Attention : ce navigateur n'enregistre pas les données. Fais une sauvegarde avant de fermer.")+(n?" "+n+" saisie"+(n>1?"s":"")+" à synchroniser au retour du réseau.":" Tout est synchronisé.")+(D.syncedAt?" Dernière synchro : "+new Date(D.syncedAt).toLocaleString("fr-FR",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+".":"");
+}
+function show(v){document.querySelectorAll("main").forEach(m=>m.hidden=m.id!=="v-"+v);document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.v===v)));window.scrollTo(0,0)}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+function upd(c,patch){Object.assign(c,patch,{updated:new Date().toISOString(),dirty:true});save();renderAll()}
+function setStage(c,st){const p={stage:st,next:addDays(CADENCE[st]??7),stageAt:{...(c.stageAt||{}),[st]:today()}};if(st==="Mandat signé"&&!c.checklist)p.checklist={};upd(c,p);toast("Relance programmée le "+new Date(p.next+"T12:00").toLocaleDateString("fr-FR"))}
+function item(c){
+  const d=el("div","item");d.append(el("div","who",c.name+(c.commune?" · "+c.commune:"")));
+  const t=today();const p=el("span","pill");
+  if(c.next){p.textContent=c.next<t?"En retard":c.next===t?"Aujourd'hui":"Relance "+new Date(c.next+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"});if(c.next<t)p.classList.add("late");else if(c.next===t)p.classList.add("today")}else p.textContent=c.stage;
+  d.append(p,el("div","meta",[c.type,c.stage,c.source,c.phone,c.notes].filter(Boolean).join(" · ")));
+  const r=el("div","row");const s=el("select");s.style.width="auto";s.setAttribute("aria-label","Étape");STAGES.forEach(st=>{const o=el("option",null,st);if(st===c.stage)o.selected=true;s.appendChild(o)});s.onchange=()=>setStage(c,s.value);
+  const dt=el("input");dt.type="date";dt.style.width="auto";dt.value=c.next||"";dt.setAttribute("aria-label","Relance");dt.onchange=()=>upd(c,{next:dt.value});
+  const nb=el("button","b g s","+ note");nb.type="button";nb.onclick=()=>{const w=el("div","row");const i=el("input");i.placeholder="Note";const ok=el("button","b s","OK");ok.type="button";ok.onclick=()=>{if(i.value.trim())upd(c,{notes:(c.notes?c.notes+" · ":"")+today()+" "+i.value.trim()})};w.append(i,ok);d.appendChild(w);i.focus()};
+  r.append(s,dt,nb);d.appendChild(r);
+  if(c.stage==="Mandat signé"||c.checklist){const ck=el("div");ck.style.cssText="display:grid;gap:4px";CHECK.forEach((x,i)=>{const l=el("label");l.style.cssText="display:flex;gap:8px;font-weight:500;color:var(--ink)";const b=el("input");b.type="checkbox";b.style.width="auto";b.checked=!!(c.checklist&&c.checklist[i]);b.onchange=()=>upd(c,{checklist:{...(c.checklist||{}),[i]:b.checked}});l.append(b,el("span",null,x));ck.appendChild(l)});d.appendChild(ck)}
+  return d;
+}
+function renderAll(){
+  const t=addDays(0);const due=D.contacts.filter(c=>c.next&&c.next<=addDays(1)&&c.stage!=="Vendu").sort((a,b)=>a.next.localeCompare(b.next));
+  $("todo").replaceChildren(...(due.length?due.map(item):[el("div","empty","Aucune relance pour aujourd'hui ou demain.")]));
+  const f=$("filter").value,q=$("search").value.trim().toLowerCase();
+  const list=D.contacts.filter(c=>(!f||c.stage===f)&&(!q||(c.name+" "+(c.commune||"")).toLowerCase().includes(q))).sort((a,b)=>(b.updated||"").localeCompare(a.updated||""));
+  $("all").replaceChildren(...(list.length?list.map(item):[el("div","empty",D.contacts.length?"Aucun contact ne correspond.":"Aucun contact sur cet iPad. Importe-les depuis l'agence en ligne (onglet Synchro) ou ajoute-en un.")]));
+  $("visits").replaceChildren(...(D.visits.length?D.visits.slice().reverse().map(v=>{const d=el("div","item");d.append(el("div","who",v.name+" · "+new Date(v.date).toLocaleDateString("fr-FR")),el("span","pill"+(v.synced?" done":""),v.synced?"Synchronisée":"À synchroniser"),el("div","meta",visitText(v)));return d}):[el("div","empty","Aucune visite enregistrée.")]));
+  renderBanner();
+}
+STAGES.forEach(s=>{const o=el("option",null,s);o.value=s;$("filter").appendChild(o)});
+$("filter").onchange=renderAll;$("search").oninput=renderAll;
+function newContact(o){const now=new Date().toISOString();D.contacts.push({id:"tel-"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),stage:"Nouveau",stageAt:{"Nouveau":today()},next:addDays(CADENCE["Nouveau"]),created:now,updated:now,dirty:true,...o});save();renderAll()}
+$("add-form").onsubmit=e=>{e.preventDefault();newContact({name:$("a-name").value.trim(),type:$("a-type").value,commune:$("a-commune").value.trim(),phone:$("a-phone").value.trim(),notes:$("a-notes").value.trim()});e.target.reset();toast("Contact ajouté")};
+$("call-form").onsubmit=e=>{e.preventDefault();newContact({name:$("cf-name").value.trim(),type:$("cf-type").value,commune:$("cf-commune").value.trim(),source:$("cf-source").value,notes:$("cf-notes").value.trim()?"Appel entrant · "+$("cf-notes").value.trim():"Appel entrant",inbound:true,next:addDays(1)});e.target.reset();toast("Appel enregistré, relance demain")};
+
+/* estimation */
+MARKET.forEach((m,i)=>{const o=el("option",null,m[0]);o.value=i;$("e-commune").appendChild(o)});
+function est(){const m=MARKET[+$("e-commune").value];const base=$("e-type").value==="m"?m[1]:m[2];const s=+$("e-surface").value||0;const k=+$("e-etat").value;
+  if(!base){$("e-out").textContent="Sur place";$("e-src").textContent="Pas de référence publique fiable pour "+m[0]+". Compare avec les ventes récentes que tu connais.";return}
+  const mid=base*s*k;$("e-out").textContent=fmt(Math.round(mid*.9/1000)*1000)+" € à "+fmt(Math.round(mid*1.1/1000)*1000)+" €";$("e-src").textContent=fmt(base)+" €/m² en moyenne, "+m[3]+". Ordre de grandeur, pas un avis de valeur.";}
+["e-commune","e-type","e-surface","e-etat"].forEach(i=>$(i).oninput=est);est();
+
+/* visites */
+const VF=[["vf-addr","Adresse"],["vf-surf","Surface habitable (m²)"],["vf-terrain","Terrain (m²)"],["vf-pieces","Pièces et chambres"],["vf-annee","Année, construction"],["vf-dpe","DPE et GES"],["vf-chauf","Chauffage"],["vf-plus","Atouts"],["vf-moins","Défauts, travaux"],["vf-prix","Prix espéré par le vendeur"],["vf-delai","Délai et motif"],["vf-notes","Autres notes"]];
+function visitText(v){return VF.filter(([k])=>v[k]).map(([k,l])=>l+" : "+v[k]).join("\n")}
+$("visit-form").onsubmit=e=>{e.preventDefault();const v={id:"vis-"+Date.now().toString(36),name:$("vf-name").value.trim(),date:new Date().toISOString(),synced:false};VF.forEach(([k])=>{const x=$(k).value.trim();if(x)v[k]=x});D.visits.push(v);
+  const c=D.contacts.find(c=>c.name.toLowerCase()===v.name.toLowerCase());if(c&&c.stage!=="Mandat signé"&&c.stage!=="Vendu"){c.stage="RDV estimation";c.stageAt={...(c.stageAt||{}),"RDV estimation":today()};c.next=addDays(1);c.updated=v.date;c.dirty=true}
+  save();e.target.reset();renderAll();toast("Visite enregistrée sur l'iPad")};
+
+/* textes */
+$("texts").replaceChildren(...TEXTS.map(([t,x])=>{const d=el("div","item");d.appendChild(el("div","who",t));const a=el("textarea");a.value=x;a.setAttribute("aria-label",t);const b=el("button","b g s","Copier");b.type="button";b.onclick=async()=>{try{await navigator.clipboard.writeText(a.value);toast("Copié")}catch(e){a.select();toast("Texte sélectionné, copie-le")}};d.append(a,b);return d}));
+
+/* synchro */
+function payload(){return JSON.stringify({app:"agence-patrice",kind:"telephone",exportedAt:new Date().toISOString(),contacts:D.contacts.filter(c=>c.dirty),visits:D.visits.filter(v=>!v.synced)})}
+function markSynced(){D.contacts.forEach(c=>delete c.dirty);D.visits.forEach(v=>v.synced=true);D.syncedAt=new Date().toISOString();save();renderAll()}
+$("exp-file").onclick=()=>{const blob=new Blob([payload()],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="agence-telephone-"+today()+".json";document.body.appendChild(a);a.click();a.remove();
+  $("sync-state").textContent="Fichier enregistré dans tes téléchargements. Une fois importé en ligne, touche « Marquer comme synchronisé ».";showMark()};
+$("exp-copy").onclick=async()=>{const p=payload();try{await navigator.clipboard.writeText(p);toast("Code copié");$("sync-state").textContent="Code copié. Colle-le dans l'agence en ligne, puis touche « Marquer comme synchronisé »."}catch(e){$("imp-text").value=p;$("imp-text").select();$("sync-state").textContent="Copie automatique impossible : le code est sélectionné dans la zone ci-dessus, copie-le."}showMark()};
+function showMark(){if($("mark"))return;const b=el("button","b g","Marquer comme synchronisé");b.id="mark";b.type="button";b.onclick=()=>{markSynced();b.remove();toast("Synchronisé")};$("sync-state").after(b)}
+function importText(txt){let o;try{o=JSON.parse(txt)}catch(e){$("sync-state").textContent="Ce code n'est pas lisible. Vérifie qu'il est complet.";return}
+  if(!o||!Array.isArray(o.contacts)){$("sync-state").textContent="Ce fichier ne vient pas de ton agence en ligne.";return}
+  let add=0,up=0;o.contacts.forEach(n=>{if(!n||!n.id||!n.name)return;const c=D.contacts.find(x=>x.id===n.id);
+    if(!c){D.contacts.push({...n});add++}else if(!c.dirty&&(n.updated||"")>(c.updated||"")){Object.assign(c,n);up++}});
+  D.syncedAt=new Date().toISOString();save();renderAll();$("sync-state").textContent=add+" contacts ajoutés, "+up+" mis à jour. Tes saisies non synchronisées sont gardées.";$("imp-text").value=""}
+$("imp-go").onclick=()=>{if($("imp-text").value.trim())importText($("imp-text").value.trim());else $("sync-state").textContent="Choisis un fichier ou colle un code."};
+$("imp-file").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>importText(String(r.result));r.readAsText(f);e.target.value=""};
+
+load();renderAll();
+</script>
+<div id="lock" hidden><div class="lk">
+  <h2>Mon agence</h2><p>Application verrouillée</p>
+  <button class="b" type="button" id="lk-face" hidden>Déverrouiller avec Face ID</button>
+  <input id="lk-pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" placeholder="Code" aria-label="Code de secours">
+  <button class="b g" type="button" id="lk-go">Déverrouiller avec le code</button>
+  <p class="err" id="lk-err" role="alert"></p>
+</div></div>
+<script>
+(function(){
+const LK="agence-lock-v1",$l=id=>document.getElementById(id);
+let L={};try{L=JSON.parse(localStorage.getItem(LK)||"{}")}catch(e){}
+const saveL=()=>{try{localStorage.setItem(LK,JSON.stringify(L))}catch(e){}};
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const rnd=n=>crypto.getRandomValues(new Uint8Array(n));
+async function hash(pin,salt){const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+pin));return b64(d)}
+const hasWA=!!(window.PublicKeyCredential&&navigator.credentials&&navigator.credentials.create);
+let fails=0,hiddenAt=0;
+function lock(){if(!L.pinHash)return;document.body.classList.add("locked");$l("lock").hidden=false;$l("lk-face").hidden=!(L.credId&&hasWA);$l("lk-pin").value="";$l("lk-err").textContent=""}
+function unlock(){document.body.classList.remove("locked");$l("lock").hidden=true;fails=0}
+async function faceUnlock(){try{await navigator.credentials.get({publicKey:{challenge:rnd(32),allowCredentials:[{type:"public-key",id:unb64(L.credId),transports:["internal"]}],userVerification:"required",timeout:60000}});unlock()}catch(e){$l("lk-err").textContent="Face ID n'a pas abouti. Utilise ton code."}}
+$l("lk-face").onclick=faceUnlock;
+$l("lk-go").onclick=async()=>{if(fails>=5){$l("lk-err").textContent="Trop d'essais. Attends 30 secondes.";return}
+  if(await hash($l("lk-pin").value,L.salt)===L.pinHash)unlock();else{fails++;$l("lk-err").textContent="Code incorrect.";if(fails>=5)setTimeout(()=>fails=0,30000)}};
+$l("lk-pin").onkeydown=e=>{if(e.key==="Enter")$l("lk-go").click()};
+function renderCard(){const on=!!L.pinHash;$l("lock-setup").hidden=on;$l("lock-on").hidden=!on;
+  $l("ls-faceid").hidden=!hasWA||!!L.credId;
+  $l("lock-status").textContent=!on?"L'app s'ouvre sans code. Active le verrouillage pour protéger tes contacts si l'iPad est perdu ou prêté.":(L.credId?"Verrouillage actif : Face ID, ou ton code de secours.":"Verrouillage actif par code."+(hasWA?" Tu peux ajouter Face ID.":" Face ID n'est pas disponible dans ce navigateur."))}
+$l("ls-save").onclick=async()=>{const a=$l("ls-pin1").value,b=$l("ls-pin2").value;
+  if(!/^\d{4,8}$/.test(a)){$l("lock-msg").textContent="Le code doit faire 4 à 8 chiffres.";return}
+  if(a!==b){$l("lock-msg").textContent="Les deux codes sont différents.";return}
+  L.salt=b64(rnd(16));L.pinHash=await hash(a,L.salt);saveL();$l("ls-pin1").value=$l("ls-pin2").value="";$l("lock-msg").textContent="Verrouillage activé.";renderCard()};
+$l("ls-faceid").onclick=async()=>{try{const c=await navigator.credentials.create({publicKey:{rp:{name:"Mon agence"},user:{id:rnd(16),name:"mon-agence",displayName:"Mon agence"},challenge:rnd(32),pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",userVerification:"required",residentKey:"preferred"},timeout:60000}});
+  L.credId=b64(c.rawId);saveL();$l("lock-msg").textContent="Face ID activé. Ton code reste valable en secours.";renderCard()}catch(e){$l("lock-msg").textContent="Face ID n'a pas pu être activé ("+(e&&e.name||"erreur")+"). Le code reste actif."}};
+$l("ls-now").onclick=lock;
+$l("ls-off").onclick=async()=>{const v=$l("ls-pin1").value;$l("lock-setup").hidden=false;$l("ls-pin2").parentElement.hidden=true;$l("ls-save").hidden=true;
+  if(!v){$l("lock-msg").textContent="Tape ton code actuel dans le premier champ, puis touche à nouveau « Désactiver ».";$l("ls-pin1").focus();return}
+  if(await hash(v,L.salt)===L.pinHash){L={};saveL();$l("ls-pin1").value="";$l("ls-pin2").parentElement.hidden=false;$l("ls-save").hidden=false;$l("lock-msg").textContent="Verrouillage désactivé.";renderCard()}else $l("lock-msg").textContent="Code incorrect."};
+document.addEventListener("visibilitychange",()=>{if(document.hidden)hiddenAt=Date.now();else if(L.pinHash&&hiddenAt&&Date.now()-hiddenAt>120000)lock()});
+renderCard();if(L.pinHash)lock();
+})();
+</script>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){});}
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+</script>
+</body>
+</html>
