@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Estimation gratuite de votre bien · Patrice Gras, conseiller immobilier SAFTI</title>
+<style>
+:root{--o:#EC6525;--ink:#1D1B1B;--g:#494343;--line:#e3dfdd;--bg:#faf8f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#fff;border-bottom:3px solid var(--o);padding:14px 20px;display:flex;align-items:center;gap:14px}
+header img{height:34px}
+header span{color:var(--g);font-size:.92rem}
+main{max-width:620px;margin:0 auto;padding:24px 20px 40px}
+h1{font-size:1.55rem;line-height:1.25;margin:.2em 0 .4em}
+.lead{color:var(--g);margin:0 0 22px}
+form{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+label{display:block;font-weight:600;margin:14px 0 4px}
+label small{font-weight:400;color:var(--g)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #cfc9c6;border-radius:8px;background:#fff}
+textarea{min-height:90px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-weight:400}
+.check input{margin-top:5px;width:20px;height:20px;flex:none}
+button{margin-top:20px;width:100%;background:var(--o);color:#fff;border:0;border-radius:8px;padding:14px;font-weight:700;font-size:1.05rem;font-family:inherit;cursor:pointer}
+.legal{font-size:.8rem;color:var(--g);margin-top:18px}
+footer{max-width:620px;margin:0 auto;padding:0 20px 30px;font-size:.82rem;color:var(--g)}
+a{color:var(--o)}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><img src="safti-logo.png" alt="SAFTI"><span>Patrice Gras · conseiller immobilier indépendant · Saint-M'Hervé, Vitré, Fougères</span></header>
+<main>
+<h1>Recevez l'estimation de votre bien, gratuite et sans engagement</h1>
+<p class="lead">Quelques informations suffisent. Je vous réponds par e-mail sous 24 heures pour convenir d'un rendez-vous, chez vous ou à distance. Vous ne serez appelé que si vous cochez la case prévue.</p>
+<form action="https://formsubmit.co/patrice.gras@safti.fr" method="POST">
+<input type="hidden" name="_subject" value="Demande d'estimation (formulaire du courrier)">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_next" value="https://4zd9g62mg6-tech.github.io/mon-agence/estimation/merci.html">
+<input type="hidden" name="Source" id="src" value="formulaire">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<label for="nom">Vos nom et prénom</label>
+<input type="text" id="nom" name="Nom" required autocomplete="name">
+<div class="row">
+<div><label for="email">Votre e-mail</label><input type="email" id="email" name="email" required autocomplete="email"></div>
+<div><label for="tel">Votre téléphone <small>(facultatif)</small></label><input type="tel" id="tel" name="Téléphone" autocomplete="tel"></div>
+</div>
+<label for="adr">Adresse du bien</label>
+<input type="text" id="adr" name="Adresse du bien" required autocomplete="street-address">
+<div class="row">
+<div><label for="type">Type de bien</label><select id="type" name="Type de bien"><option>Maison</option><option>Appartement</option><option>Immeuble</option><option>Terrain</option><option>Autre</option></select></div>
+<div><label for="surf">Surface habitable <small>(m², environ)</small></label><input type="number" id="surf" name="Surface m²" min="0" inputmode="numeric"></div>
+</div>
+<label for="delai">Votre projet</label>
+<select id="delai" name="Projet"><option>Vendre dans les 3 mois</option><option>Vendre dans l'année</option><option>Simplement connaître la valeur</option><option>Succession ou séparation</option></select>
+<label for="msg">Un mot sur votre bien <small>(facultatif : travaux, DPE, terrain…)</small></label>
+<textarea id="msg" name="Message"></textarea>
+<label class="check"><input type="checkbox" name="Accord appel" value="Oui, j'accepte d'être appelé par Patrice Gras au sujet de ma demande"> <span>J'accepte d'être appelé par téléphone par Patrice Gras, conseiller SAFTI, au sujet de cette demande. Sans cette case, je serai contacté uniquement par e-mail.</span></label>
+<button type="submit">Recevoir mon estimation</button>
+<p class="legal">Vos informations sont utilisées uniquement par Patrice Gras, agent commercial indépendant mandataire du réseau SAFTI, pour répondre à votre demande d'estimation. Elles ne sont ni vendues ni transmises à des tiers, et sont conservées au plus 3 ans après notre dernier échange. Vous pouvez à tout moment y accéder, les faire corriger ou supprimer en écrivant à <a href="mailto:patrice.gras@safti.fr">patrice.gras@safti.fr</a>. Le formulaire est transmis par le service FormSubmit.</p>
+</form>
+</main>
+<footer>Patrice Gras · EI · Agent commercial mandataire de SAFTI, immatriculé au RSAC de Rennes · <a href="https://www.safti.fr/votre-conseiller-safti/patrice-gras">ma page conseiller SAFTI</a></footer>
+<script>var s=new URLSearchParams(location.search).get('src');if(s)document.getElementById('src').value=s.slice(0,40);</script>
+</body>
+</html>
