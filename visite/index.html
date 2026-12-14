@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Votre visite · Patrice Gras, conseiller immobilier SAFTI</title>
+<style>
+:root{--o:#EC6525;--ink:#1D1B1B;--g:#6B6363;--line:#e6deda;--bg:#faf8f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#fff;border-bottom:3px solid var(--o);padding:14px 20px;display:flex;align-items:center;gap:12px}header img{height:30px}header span{color:var(--g);font-size:.9rem}
+main{max-width:520px;margin:0 auto;padding:22px 18px 40px}
+.pass{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.pass .top{background:var(--o);color:#fff;padding:16px 20px}.pass .top small{opacity:.85;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}.pass .top h1{margin:2px 0 0;font-size:1.35rem;line-height:1.25}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px 20px}.grid small{display:block;color:var(--g);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}.grid b{font-size:1.05rem}
+.tear{border-top:2px dashed var(--line);margin:0 14px}
+.bring{padding:14px 20px 18px;font-size:.92rem}.bring ul{margin:6px 0 0;padding-left:18px}
+h2{font-size:1.1rem;margin:28px 0 6px}.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:10px 0}
+.q p{margin:0 0 10px;font-weight:600}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:.92rem;font-weight:600;background:#fff;border:1px solid #cfc9c6;border-radius:8px;padding:9px 12px;cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#fff}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #cfc9c6;border-radius:8px;min-height:70px}
+.send{display:block;text-align:center;margin-top:14px;background:var(--o);color:#fff;text-decoration:none;font-weight:700;border-radius:8px;padding:13px}
+.send[aria-disabled=true]{opacity:.45;pointer-events:none}
+.legal{font-size:.8rem;color:var(--g);margin-top:14px}a{color:var(--o)}
+</style>
+</head>
+<body>
+<header><img src="safti-logo.png" alt="SAFTI"><span>Patrice Gras · conseiller immobilier SAFTI</span></header>
+<main>
+<div class="pass">
+ <div class="top"><small>Carte de visite</small><h1 id="t">Votre visite</h1></div>
+ <div class="grid"><div><small>Date</small><b id="d">-</b></div><div><small>Heure</small><b id="h">-</b></div><div><small>Commune</small><b id="c">-</b></div><div><small>Référence</small><b id="r">-</b></div></div>
+ <div class="tear"></div>
+ <div class="bring"><b>Pour profiter de la visite</b><ul><li>Comptez 30 à 45 minutes sur place.</li><li>Notez vos questions : je vous réponds sur place ou par e-mail.</li><li>Si vous avez un accord de principe de votre banque, pensez à le mentionner.</li></ul></div>
+</div>
+<h2>Après la visite : votre avis en 20 secondes</h2>
+<p style="color:var(--g);margin:0">Deux questions. Votre réponse s'envoie depuis votre propre messagerie, à moi seul.</p>
+<div class="q"><p>1. Votre impression générale ?</p><div class="chips" data-k="avis"><button type="button">Coup de cœur</button><button type="button">Intéressé</button><button type="button">Mitigé</button><button type="button">Pas pour moi</button></div></div>
+<div class="q"><p>2. Qu'est-ce qui pèse le plus dans votre décision ?</p><div class="chips" data-k="frein"><button type="button">Le prix</button><button type="button">Les travaux</button><button type="button">L'emplacement</button><button type="button">La surface</button><button type="button">Rien, j'aime</button></div></div>
+<div class="q"><p>Un mot de plus ? <span style="font-weight:400;color:var(--g)">(facultatif)</span></p><textarea id="m"></textarea></div>
+<a class="send" id="send" aria-disabled="true" href="#">Envoyer mon avis</a>
+<p class="legal">Votre avis aide le propriétaire à comprendre comment son bien est perçu. Il lui est transmis sans votre nom ni vos coordonnées. Patrice Gras, agent commercial mandataire de SAFTI.</p>
+</main>
+<script>
+(function(){
+var p=new URLSearchParams(location.hash.slice(1)),$=function(i){return document.getElementById(i)},cut=function(v){return (v||"").slice(0,60)};
+var ref=cut(p.get("r"));$("t").textContent=cut(p.get("t"))||"Votre visite";$("d").textContent=cut(p.get("d"))||"-";$("h").textContent=cut(p.get("h"))||"-";$("c").textContent=cut(p.get("c"))||"-";$("r").textContent=ref||"-";
+var st={};
+document.querySelectorAll(".chips").forEach(function(box){box.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed","false");b.onclick=function(){st[box.dataset.k]=b.textContent;box.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});upd()}})});
+$("m").addEventListener("input",upd);
+function upd(){var ok=st.avis&&st.frein;$("send").setAttribute("aria-disabled",!ok);if(!ok)return;
+ var body="Avis de visite\nBien : "+($("t").textContent)+" (réf. "+ref+")\nDate : "+$("d").textContent+"\nImpression : "+st.avis+"\nCe qui pèse : "+st.frein+"\nUn mot de plus : "+$("m").value.slice(0,800);
+ $("send").href="mailto:patrice.gras@safti.fr?subject="+encodeURIComponent("Avis de visite "+ref)+"&body="+encodeURIComponent(body)}
+})();
+</script>
+</body>
+</html>

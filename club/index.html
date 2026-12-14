@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Le club des acheteurs · Patrice Gras, conseiller immobilier SAFTI</title>
+<style>
+:root{--o:#EC6525;--ink:#1D1B1B;--g:#6B6363;--line:#e6deda;--bg:#faf8f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#fff;border-bottom:3px solid var(--o);padding:14px 20px;display:flex;align-items:center;gap:12px}header img{height:30px}header span{color:var(--g);font-size:.9rem}
+main{max-width:520px;margin:0 auto;padding:22px 18px 40px}
+.pass{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+.pass .top{background:var(--o);color:#fff;padding:16px 20px}.pass .top small{opacity:.85;letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}.pass .top h1{margin:2px 0 0;font-size:1.35rem;line-height:1.25}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:18px 20px}.grid small{display:block;color:var(--g);font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}.grid b{font-size:1.05rem}
+.tear{border-top:2px dashed var(--line);margin:0 14px}
+.bring{padding:14px 20px 18px;font-size:.92rem}.bring ul{margin:6px 0 0;padding-left:18px}
+h2{font-size:1.1rem;margin:28px 0 6px}.q{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;margin:10px 0}
+.q p{margin:0 0 10px;font-weight:600}.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:.92rem;font-weight:600;background:#fff;border:1px solid #cfc9c6;border-radius:8px;padding:9px 12px;cursor:pointer;color:var(--ink)}
+.chips button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#fff}
+textarea{width:100%;font:inherit;padding:10px;border:1px solid #cfc9c6;border-radius:8px;min-height:70px}
+.send{display:block;text-align:center;margin-top:14px;background:var(--o);color:#fff;text-decoration:none;font-weight:700;border-radius:8px;padding:13px}
+.send[aria-disabled=true]{opacity:.45;pointer-events:none}
+.legal{font-size:.8rem;color:var(--g);margin-top:14px}a{color:var(--o)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}label.l{display:block;font-weight:600;margin:12px 0 4px}input[type=number],input[type=email],input[type=text]{width:100%;font:inherit;padding:10px;border:1px solid #cfc9c6;border-radius:8px}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:.92rem}.check input{width:20px;height:20px;margin-top:3px;flex:none}
+.perk{display:grid;gap:10px;margin:16px 0}.perk div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}.perk b{color:var(--o)}
+</style>
+</head>
+<body>
+<header><img src="safti-logo.png" alt="SAFTI"><span>Patrice Gras · conseiller immobilier SAFTI · Fougères, Vitré, Saint-M'Hervé</span></header>
+<main>
+<h1 style="font-size:1.5rem;line-height:1.25;margin:.2em 0">Le club des acheteurs</h1>
+<p style="color:var(--g);margin:0">Vous cherchez une maison ou un appartement à Fougères, Vitré ou autour ? Inscrivez-vous une fois : vous êtes prévenu avant tout le monde.</p>
+<div class="perk"><div><b>Avant-première de 7 jours.</b> Chaque nouveau bien qui correspond à vos critères vous est présenté 7 jours avant sa mise en ligne publique.</div><div><b>Uniquement ce qui vous correspond.</b> Pas de liste générale : seulement les biens qui collent à vos critères.</div><div><b>Par e-mail, jamais par téléphone</b> sauf si vous le demandez.</div></div>
+<div class="q"><p>Où cherchez-vous ?</p><div class="chips" data-k="communes" data-multi="1"><button type="button">Fougères</button><button type="button">Vitré</button><button type="button">Saint-M'Hervé</button><button type="button">Châteaubourg</button><button type="button">Argentré-du-Plessis</button><button type="button">La Guerche-de-Bretagne</button><button type="button">Alentours</button></div></div>
+<div class="q"><p>Quel bien ?</p><div class="chips" data-k="type"><button type="button">Maison</button><button type="button">Appartement</button><button type="button">Immeuble de rapport</button><button type="button">Terrain</button></div>
+<div class="row"><div><label class="l" for="b">Budget maximum (€)</label><input type="number" id="b" inputmode="numeric" min="0" placeholder="200000"></div><div><label class="l" for="s">Surface minimum (m²)</label><input type="number" id="s" inputmode="numeric" min="0" placeholder="90"></div></div>
+<label class="l" for="e">Votre e-mail</label><input type="email" id="e" autocomplete="email">
+<label class="check"><input type="checkbox" id="ok"><span>J'accepte de recevoir par e-mail, de la part de Patrice Gras, conseiller SAFTI, les biens qui correspondent à mes critères, en avant-première. Je peux me désinscrire à tout moment en répondant « stop ».</span></label></div>
+<a class="send" id="send" aria-disabled="true" href="#">M'inscrire au club</a>
+<p class="legal">L'inscription s'envoie depuis votre propre messagerie. Vos critères et votre e-mail servent uniquement à vous proposer des biens. Ils ne sont ni vendus ni transmis, et sont effacés au bout de 2 ans sans échange ou dès que vous le demandez. Patrice Gras, agent commercial mandataire de SAFTI.</p>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},st={communes:[],type:""};
+document.querySelectorAll(".chips").forEach(function(box){var multi=box.dataset.multi;box.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed","false");b.onclick=function(){var k=box.dataset.k,v=b.textContent;
+ if(multi){var i=st[k].indexOf(v);i<0?st[k].push(v):st[k].splice(i,1);b.setAttribute("aria-pressed",i<0)}else{st[k]=v;box.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)})}upd()}})});
+["b","s","e","ok"].forEach(function(i){$(i).addEventListener("input",upd);$(i).addEventListener("change",upd)});
+function upd(){var ok=st.communes.length&&st.type&&/.+@.+\..+/.test($("e").value)&&$("ok").checked;$("send").setAttribute("aria-disabled",!ok);if(!ok)return;
+ var body="Inscription au club des acheteurs\nCommunes : "+st.communes.join(", ")+"\nType : "+st.type+"\nBudget maximum : "+($("b").value||"non précisé")+" €\nSurface minimum : "+($("s").value||"non précisée")+" m²\nE-mail : "+$("e").value+"\nAccord : oui, alertes par e-mail en avant-première, donné le "+new Date().toLocaleString("fr-FR");
+ $("send").href="mailto:patrice.gras@safti.fr?subject="+encodeURIComponent("Inscription club des acheteurs")+"&body="+encodeURIComponent(body)}
+})();
+</script>
+</body>
+</html>
