@@ -27,6 +27,14 @@ button{margin-top:20px;width:100%;background:var(--o);color:#fff;border:0;border
 .legal{font-size:.8rem;color:var(--g);margin-top:18px}
 footer{max-width:620px;margin:0 auto;padding:0 20px 30px;font-size:.82rem;color:var(--g)}
 a{color:var(--o)}
+.cfg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 22px}
+.cfg h2{font-size:1.15rem;margin:0 0 4px}.cfg>p{color:var(--g);margin:0 0 6px;font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{width:auto;margin:0;background:#fff;color:var(--ink);border:1px solid #cfc9c6;padding:9px 13px;font-weight:600;font-size:.92rem}
+.chips button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#fff}
+.res{margin-top:18px;background:#FDF0E9;border-radius:10px;padding:16px;display:none}
+.res b.big{display:block;font-size:1.5rem;color:var(--o);line-height:1.2}.res small{color:var(--g)}
+.bar{height:10px;border-radius:5px;background:#eadfd9;margin:12px 0 4px;position:relative}.bar i{position:absolute;left:20%;right:20%;top:0;bottom:0;border-radius:5px;background:var(--o)}
+.res ol{margin:10px 0 0;padding-left:20px}.res li{margin:3px 0}
 @media(max-width:520px){.row{grid-template-columns:1fr}}
 </style>
 </head>
@@ -35,11 +43,22 @@ a{color:var(--o)}
 <main>
 <h1>Recevez l'estimation de votre bien, gratuite et sans engagement</h1>
 <p class="lead">Quelques informations suffisent. Je vous réponds par e-mail sous 24 heures pour convenir d'un rendez-vous, chez vous ou à distance. Vous ne serez appelé que si vous cochez la case prévue.</p>
+<section class="cfg" id="cfg" aria-live="polite">
+<h2>Votre première idée de prix, en 30 secondes</h2>
+<p>Calculée sur les ventes réelles de votre commune (base publique DVF). Rien n'est envoyé tant que vous ne remplissez pas le formulaire.</p>
+<label>Commune</label><div class="chips" data-k="commune"></div>
+<label>Type de bien</label><div class="chips" data-k="type"></div>
+<label for="c-surf">Surface habitable <small>(m², environ)</small></label><input type="number" id="c-surf" min="10" max="1000" inputmode="numeric" placeholder="Par exemple 110">
+<label>Étiquette énergie (DPE)</label><div class="chips" data-k="dpe"></div>
+<label>État général</label><div class="chips" data-k="etat"></div>
+<div class="res" id="c-res"></div>
+</section>
 <form action="https://formsubmit.co/patrice.gras@safti.fr" method="POST">
 <input type="hidden" name="_subject" value="Demande d'estimation (formulaire du courrier)">
 <input type="hidden" name="_template" value="table">
 <input type="hidden" name="_next" value="https://4zd9g62mg6-tech.github.io/mon-agence/estimation/merci.html">
 <input type="hidden" name="Source" id="src" value="formulaire">
+<input type="hidden" name="Première idée de prix" id="c-hidden" value="">
 <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
 <label for="nom">Vos nom et prénom</label>
 <input type="text" id="nom" name="Nom" required autocomplete="name">
@@ -65,5 +84,27 @@ a{color:var(--o)}
 </main>
 <footer>Patrice Gras · EI · Agent commercial mandataire de SAFTI, immatriculé au RSAC de Rennes · <a href="https://www.safti.fr/votre-conseiller-safti/patrice-gras">ma page conseiller SAFTI</a></footer>
 <script>var s=new URLSearchParams(location.search).get('src');if(s)document.getElementById('src').value=s.slice(0,40);</script>
+<script>
+(function(){
+var M={"Fougères":{m:1913,a:1828},"Vitré":{m:2443,a:2576},"Saint-M'Hervé":{m:2067},"Châteaubourg":{m:2355,a:2885},"Argentré-du-Plessis":{m:1963},"La Guerche-de-Bretagne":{m:1693},"Autre commune":{}};
+var O={commune:Object.keys(M),type:["Maison","Appartement"],dpe:["A","B","C","D","E","F","G","Je ne sais pas"],etat:["Refait à neuf","Bon état","À rafraîchir","Gros travaux"]};
+var EF={dpe:{A:.17,B:.13,C:.06,D:0,E:-.07,F:-.18,G:-.25},etat:{"Refait à neuf":.05,"Bon état":0,"À rafraîchir":-.05,"Gros travaux":-.15}};
+var st={commune:"Fougères",type:"Maison",dpe:"Je ne sais pas",etat:"Bon état"};
+var $=function(i){return document.getElementById(i)};
+var eur=function(v){return (Math.round(v/1000)*1000).toLocaleString("fr-FR")+" €"};
+document.querySelectorAll(".chips").forEach(function(box){var k=box.dataset.k;O[k].forEach(function(v){var b=document.createElement("button");b.type="button";b.textContent=v;b.setAttribute("aria-pressed",st[k]===v);b.onclick=function(){st[k]=v;box.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});calc()};box.appendChild(b)})});
+$("c-surf").addEventListener("input",calc);
+function calc(){
+ var s=+$("c-surf").value,r=$("c-res"),pm=(M[st.commune]||{})[st.type==="Maison"?"m":"a"];
+ $("type").value=st.type;if(s)$("surf").value=s;
+ if(!s||s<10){r.style.display="none";$("c-hidden").value="";return}
+ r.style.display="block";
+ if(!pm){r.innerHTML="<b>Je calcule votre prix à la main.</b><small>Il y a trop peu de ventes publiques pour ce choix. Remplissez le formulaire ci-dessous : je vous réponds sous 24 heures avec les ventes réelles autour de chez vous.</small>";$("c-hidden").value=st.commune+", "+st.type+", "+s+" m², calcul manuel";return}
+ var v=pm*s*(1+(EF.dpe[st.dpe]||0)+EF.etat[st.etat]),lo=v*.92,hi=v*1.08;
+ r.innerHTML="<small>Première idée pour votre "+st.type.toLowerCase()+" à "+st.commune+"</small><b class=big>"+eur(lo)+" à "+eur(hi)+"</b><div class=bar><i></i></div><small>Base : "+pm.toLocaleString("fr-FR")+" €/m², prix médian des ventes réelles sur 12 mois. "+(st.dpe==="Je ne sais pas"?"Le DPE n'est pas pris en compte. ":"")+"Seule une visite permet un prix juste : vue, jardin, voisinage, travaux.</small><ol><li>Je viens voir votre bien et je vous remets un dossier d'estimation complet.</li><li>Nous fixons ensemble le prix et le plan de vente.</li><li>Vous suivez la vente en direct, sur une page privée.</li></ol>";
+ $("c-hidden").value=st.commune+", "+st.type+", "+s+" m², DPE "+st.dpe+", "+st.etat+" : "+eur(lo)+" à "+eur(hi);
+}
+})();
+</script>
 </body>
 </html>
