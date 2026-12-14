@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Le suivi de votre vente · Patrice Gras, conseiller immobilier SAFTI</title>
+<style>
+:root{--o:#EC6525;--o2:#fde9df;--ink:#1D1B1B;--g:#5d5654;--line:#e7e2df;--bg:#faf8f7;--ok:#2f7d4f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#fff;border-bottom:3px solid var(--o);padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header img{height:30px}
+header span{color:var(--g);font-size:.9rem}
+main{max-width:760px;margin:0 auto;padding:22px 18px 48px}
+.hero{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:.4rem}
+.hero small{color:var(--g)}
+h1{font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.15;margin:0}
+.now{display:flex;align-items:center;gap:.6rem;margin-top:.6rem;padding:.7rem .9rem;border-radius:12px;background:var(--o2);font-weight:700}
+.pulse{width:12px;height:12px;border-radius:50%;background:var(--o);box-shadow:0 0 0 0 rgba(236,101,37,.6);animation:p 1.8s infinite;flex:none}
+@keyframes p{70%{box-shadow:0 0 0 12px rgba(236,101,37,0)}100%{box-shadow:0 0 0 0 rgba(236,101,37,0)}}
+@media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+h2{font-size:1.15rem;margin:28px 0 10px}
+.steps{list-style:none;margin:0;padding:0;display:grid}
+.steps li{display:grid;grid-template-columns:28px 1fr;gap:12px;position:relative;padding-bottom:16px}
+.steps li:not(:last-child)::before{content:"";position:absolute;left:13px;top:26px;bottom:0;width:2px;background:var(--line)}
+.steps li.done:not(:last-child)::before{background:var(--o)}
+.dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700;color:var(--g)}
+.done .dot{background:var(--o);border-color:var(--o);color:#fff}
+.cur .dot{border-color:var(--o);color:var(--o)}
+.steps b{display:block}
+.steps span{color:var(--g);font-size:.9rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:1.8rem;line-height:1.1}
+.kpi span{color:var(--g);font-size:.85rem}
+.list{display:grid;gap:8px}
+.item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.item time{color:var(--o);font-weight:700;font-size:.85rem;white-space:nowrap}
+.item p{margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px 10px;font-size:.9rem}
+.next{background:#fff;border-left:4px solid var(--o);border-radius:8px;padding:12px 14px}
+.empty{color:var(--g);font-size:.92rem}
+footer{max-width:760px;margin:0 auto;padding:0 18px 30px;color:var(--g);font-size:.8rem}
+a{color:var(--o)}
+#err{display:none}
+</style>
+</head>
+<body>
+<header><img src="safti-logo.png" alt="SAFTI"><span>Patrice Gras · conseiller immobilier indépendant SAFTI</span></header>
+<main id="app"><p class="empty" id="load">Ouverture de votre suivi sécurisé…</p><div id="err" class="hero"><h1>Lien incomplet</h1><p>Ce suivi est privé. Ouvrez-le avec le lien exact reçu par e-mail de Patrice Gras.</p></div></main>
+<footer>Page privée, réservée au vendeur. Son contenu est chiffré : sans le lien complet, personne ne peut le lire. Patrice Gras, agent commercial en immobilier, habilité par SAFTI. Mentions légales sur <a href="https://www.safti.fr/votre-conseiller-safti/patrice-gras" rel="noopener">safti.fr</a>.</footer>
+<script>
+{
+const $=s=>document.querySelector(s);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const fr=d=>new Date(d+"T12:00:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"});
+const b64=s=>Uint8Array.from(atob(s.replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+function fail(){$("#load").remove();$("#err").style.display="grid"}
+async function open(){
+  const h=new URLSearchParams(location.hash.slice(1));const id=h.get("v"),k=h.get("k");
+  if(window.SUIVI_DEMO)return render(window.SUIVI_DEMO);
+  if(!id||!k||!/^[a-z0-9]{8,40}$/.test(id))return fail();
+  try{
+    const r=await fetch("d/"+id+".json",{cache:"no-store"});if(!r.ok)return fail();
+    const j=await r.json();
+    const key=await crypto.subtle.importKey("raw",b64(k),"AES-GCM",false,["decrypt"]);
+    const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:b64(j.iv)},key,b64(j.ct));
+    render(JSON.parse(new TextDecoder().decode(pt)));
+  }catch(e){fail()}
+}
+function render(D){
+  const tu=!!D.tu, T=(a,b)=>tu?a:b;
+  const app=$("#app");app.replaceChildren();
+  const hero=el("section","hero");
+  hero.append(el("small",null,T("Bonjour ","Bonjour ")+(D.prenom||"")+". "+T("Voici où en est ta vente.","Voici où en est votre vente.")),el("h1",null,D.bien.titre),el("small",null,D.bien.commune+(D.bien.ref?" · réf. "+D.bien.ref:"")));
+  const cur=D.etapes.find(s=>s.etat==="en cours")||D.etapes[D.etapes.length-1];
+  const now=el("div","now");now.append(el("span","pulse"),el("span",null,"En ce moment : "+cur.label));hero.append(now,el("small",null,"Mis à jour le "+fr(D.maj)+"."));
+  app.append(hero);
+  app.append(el("h2",null,T("Les étapes de ta vente","Les étapes de votre vente")));
+  const ol=el("ol","steps");D.etapes.forEach((s,i)=>{const li=el("li",s.etat==="fait"?"done":s.etat==="en cours"?"cur":"");const d=el("div","dot",s.etat==="fait"?"✓":String(i+1));const t=el("div");t.append(el("b",null,s.label),el("span",null,s.detail||(s.etat==="fait"?"Fait":s.etat==="en cours"?"En cours":"À venir")));li.append(d,t);ol.append(li)});app.append(ol);
+  app.append(el("h2",null,"En chiffres"));
+  const k=el("div","kpis");(D.chiffres||[]).forEach(c=>{const x=el("div","kpi");x.append(el("b",null,String(c.v)),el("span",null,c.l));k.append(x)});app.append(k);
+  app.append(el("h2",null,T("Ce que j'ai fait pour toi","Ce que j'ai fait pour vous")));
+  const L=el("div","list");(D.actions||[]).slice().sort((a,b)=>b.date.localeCompare(a.date)).forEach(a=>{const it=el("div","item");it.append(el("time",null,fr(a.date)),el("p",null,a.texte));L.append(it)});
+  app.append((D.actions||[]).length?L:el("p","empty","Les prochaines actions apparaîtront ici."));
+  app.append(el("h2",null,T("Où ton bien est visible","Où votre bien est visible")));
+  const tg=el("div","tags");(D.diffusion||[]).forEach(s=>tg.append(el("span",null,s)));app.append(tg);
+  if((D.retours||[]).length){app.append(el("h2",null,"Retours des visiteurs"));const R=el("div","list");D.retours.forEach(r=>{const it=el("div","item");it.append(el("time",null,fr(r.date)),el("p",null,r.texte));R.append(it)});app.append(R)}
+  if(D.prochaine){app.append(el("h2",null,"Prochaine étape"));app.append(el("div","next",D.prochaine))}
+  const c=el("p","empty");c.style.marginTop="24px";c.append(document.createTextNode(T("Une question ? Réponds simplement à mon e-mail, ou écris-moi depuis ","Une question ? Répondez simplement à mon e-mail, ou écrivez-moi depuis ")));const a=el("a",null,"ma page SAFTI");a.href="https://www.safti.fr/votre-conseiller-safti/patrice-gras";a.rel="noopener";c.append(a,document.createTextNode("."));app.append(c);
+}
+open();
+}
+</script>
+</body>
+</html>
