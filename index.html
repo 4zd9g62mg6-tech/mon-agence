@@ -192,7 +192,7 @@ const KEY="agence-hors-ligne-v1";
 const STAGES=["Nouveau","À qualifier","RDV estimation","Mandat signé","Vendu"];
 const CADENCE={"Nouveau":2,"À qualifier":7,"RDV estimation":1,"Mandat signé":7,"Vendu":7};
 const CHECK=["Mandat signé dans l'outil SAFTI","Diagnostics reçus (DPE, amiante, électricité…)","Photos faites","Annonce validée et diffusée par SAFTI","Post réseaux et fiche Google publiés","Point vendeur hebdomadaire planifié","Acheteurs du fichier prévenus"];
-const MARKET=[["Vitré",3082,2639,"Square Habitat, octobre 2026"],["Châteaubourg",2724,2851,"Square Habitat, juillet 2026"],["Argentré-du-Plessis",2440,2151,"Square Habitat, juillet 2026"],["Fougères",2295,1763,"Square Habitat, octobre 2026"],["La Guerche-de-Bretagne",1515,1355,"PAP, septembre 2026"],["Saint-M'Hervé",null,null,""]];
+const MARKET=[["Vitré",2443,2576,"DVF, ventes réelles, 12 derniers mois"],["Châteaubourg",2355,2885,"DVF, ventes réelles, 12 derniers mois"],["Saint-M'Hervé",2067,null,"DVF, ventes réelles, 12 derniers mois"],["Argentré-du-Plessis",1963,null,"DVF, ventes réelles, 12 derniers mois"],["Fougères",1913,1828,"DVF, ventes réelles, 12 derniers mois"],["La Guerche-de-Bretagne",1693,null,"DVF, ventes réelles, 12 derniers mois"]];
 const TEXTS=[
  ["SMS : prise de rendez-vous d'estimation","Bonjour [Prénom], c'est Patrice Gras, conseiller immobilier SAFTI. Suite à votre demande, je vous propose de passer estimer votre bien à [Commune]. Seriez-vous disponible [jour] à [heure] ? Belle journée"],
  ["SMS : demande d'avis Google","Bonjour [Prénom], merci pour votre confiance. Si mon accompagnement vous a été utile, un avis Google m'aiderait beaucoup : [lien]. Belle journée, Patrice"],
@@ -251,7 +251,7 @@ $("call-form").onsubmit=e=>{e.preventDefault();newContact({name:$("cf-name").val
 MARKET.forEach((m,i)=>{const o=el("option",null,m[0]);o.value=i;$("e-commune").appendChild(o)});
 function est(){const m=MARKET[+$("e-commune").value];const base=$("e-type").value==="m"?m[1]:m[2];const s=+$("e-surface").value||0;const k=+$("e-etat").value;
   if(!base){$("e-out").textContent="Sur place";$("e-src").textContent="Pas de référence publique fiable pour "+m[0]+". Compare avec les ventes récentes que tu connais.";return}
-  const mid=base*s*k;$("e-out").textContent=fmt(Math.round(mid*.9/1000)*1000)+" € à "+fmt(Math.round(mid*1.1/1000)*1000)+" €";$("e-src").textContent=fmt(base)+" €/m² en moyenne, "+m[3]+". Ordre de grandeur, pas un avis de valeur.";}
+  const mid=base*s*k;$("e-out").textContent=fmt(Math.round(mid*.9/1000)*1000)+" € à "+fmt(Math.round(mid*1.1/1000)*1000)+" €";$("e-src").textContent=fmt(base)+" €/m² (prix médian), "+m[3]+". Ordre de grandeur, pas un avis de valeur.";}
 ["e-commune","e-type","e-surface","e-etat"].forEach(i=>$(i).oninput=est);est();
 
 /* visites */
