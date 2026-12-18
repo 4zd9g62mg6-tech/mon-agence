@@ -5,7 +5,6 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Patrice Gras · Conseiller immobilier SAFTI à Fougères et Vitré · Estimation maison gratuite</title>
-<meta name="claude:search" content="Maquette du site web d'un conseiller immobilier SAFTI au pays de Fougères et de Vitré. Page d'accueil épurée, fond blanc et touches orange, avec portrait, engagements, carte des prix au m² par commune, suivi de vente en direct et formulaire d'estimation.">
 <meta name="description" content="Patrice Gras, conseiller immobilier indépendant SAFTI au pays de Fougères et de Vitré : estimation gratuite de votre maison, prix réels des ventes (DVF), vente suivie en direct.">
 <link rel="canonical" href="https://www.patricegras-immobilier.fr/">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
@@ -72,7 +71,42 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-
 .bien .meta{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 0 18px;border-bottom:1px solid var(--line)}
 .bien h3{margin:0;font-size:1.25rem}.bien .prix{font-size:1.5rem;font-weight:300;color:var(--o);white-space:nowrap}
 .bien p{font-size:1rem;margin-top:12px}
-@media(max-width:1000px){.biens{grid-template-columns:1fr}}
+@media(max-width:1000px){
+ .paths .wrap,.fq,.cn{grid-template-columns:1fr;gap:40px}.paths a,.paths a+a{padding:28px 0;border-left:0;border-bottom:1px solid var(--line)}
+.biens{grid-template-columns:1fr}}
+/* chemins */
+.paths{border-bottom:1px solid var(--line)}
+.paths .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
+.paths a{padding:40px 36px 40px 0;display:block;transition:color .3s}
+.paths a+a{padding-left:36px;border-left:1px solid var(--line)}
+.paths .label{display:block;margin-bottom:10px}
+.paths b{display:block;font-size:1.45rem;font-weight:300;letter-spacing:-.01em;color:var(--ink)}
+.paths a:hover b{color:var(--o)}
+.paths p{font-size:1rem;margin-top:6px}
+/* faq */
+.fq{display:grid;grid-template-columns:.8fr 1.2fr;gap:100px}
+details{border-bottom:1px solid var(--line);padding:26px 0}
+details:first-child{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:24px;font-size:1.15rem;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--o);font-weight:300;font-size:1.6rem;line-height:1}
+details[open] summary:after{content:"–"}
+details p{margin-top:12px}
+/* connect */
+.connect{background:var(--soft)}
+.cn{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.code{border:1px solid var(--line);background:#fff;padding:44px;text-align:center}
+.code .label{display:block}
+.code b{display:block;font-size:2.4rem;font-weight:300;letter-spacing:.08em;margin:14px 0 6px}
+.code p{font-size:1rem}
+.cn ol{list-style:none;margin-top:30px;border-top:1px solid var(--line)}
+.cn li{display:grid;grid-template-columns:60px 1fr;padding:18px 0;border-bottom:1px solid var(--line);font-size:1.08rem}
+.cn li span{color:var(--o);font-weight:600}
+.todo-code{color:var(--o)}
+.ex{display:inline-block;font-size:.75rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--g);border:1px solid var(--line);padding:4px 10px;margin-bottom:14px}
+.nav .ghost{font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--ink);padding:14px 20px;white-space:nowrap;transition:all .3s}
+.nav .ghost:hover{background:var(--ink);color:#fff}
+@media(max-width:1250px){.nav .ghost{display:none}}
 /* marché */
 .market{background:var(--soft)}
 .mk{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
@@ -147,12 +181,12 @@ footer a:hover{color:#fff}
 </style>
 </head>
 <body>
-<div style="background:#1D1B1B;color:#fff;text-align:center;font-size:14px;padding:8px 12px">Aperçu privé de la maquette · les liens vers les autres pages renvoient pour l'instant au formulaire</div>
+<div style="background:#1D1B1B;color:#fff;text-align:center;font-size:14px;padding:8px 12px">Aperçu privé de la maquette · certains liens renvoient pour l'instant au formulaire</div>
 
 <header><div class="wrap nav">
  <a href="#"><img src="img/safti-logo-orange.png" alt="SAFTI"></a>
- <ul><li><a href="#vendre">Vendre</a></li><li><a href="#biens">Biens à vendre</a></li><li><a href="#prix">Prix au m²</a></li><li><a href="#suivi">Suivi en direct</a></li><li><a href="#patrice">Patrice Gras</a></li></ul>
- <a class="btn" href="#estimer">Estimer mon bien</a>
+ <ul><li><a href="#vendre">Vendre</a></li><li><a href="#biens">Acheter</a></li><li><a href="#prix">Prix au m²</a></li><li><a href="#patrice">Patrice Gras</a></li><li><a href="rejoindre/">Rejoindre l'équipe</a></li></ul>
+ <a class="ghost" href="#estimer">Prendre rendez-vous</a><a class="btn" href="#estimer">Estimer mon bien</a>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -164,6 +198,12 @@ footer a:hover{color:#fff}
  </div>
  <figure class="portrait"><img src="img/patrice-gras.jpg" alt="Patrice Gras, conseiller immobilier SAFTI à Fougères et Vitré"><figcaption><b>Patrice Gras</b> · conseiller immobilier SAFTI</figcaption></figure>
 </div></section>
+
+<nav class="paths" aria-label="Votre projet"><div class="wrap">
+ <a href="#estimer"><span class="label">Vous vendez</span><b>Estimer et vendre votre bien</b><p>Estimation gratuite, plan de vente, suivi en direct.</p></a>
+ <a href="#biens"><span class="label">Vous achetez</span><b>Trouver votre future maison</b><p>Mes biens en vente et les biens avant leur mise en ligne.</p></a>
+ <a href="#recommander"><span class="label">Vous connaissez un vendeur</span><b>Recommander et être récompensé</b><p>Avec SAFTI Connect, en toute simplicité.</p></a>
+</div></nav>
 
 <section id="vendre"><div class="wrap">
  <div class="reveal" style="max-width:780px"><div class="label">Ma façon de vendre</div><h2>Trois engagements, <strong>tenus à chaque vente.</strong></h2></div>
@@ -206,6 +246,7 @@ footer a:hover{color:#fff}
   <ul class="steps"><li><span>01</span>Chaque visite et l'avis de chaque acheteur</li><li><span>02</span>Les offres, le compromis et les étapes jusqu'au notaire</li><li><span>03</span>Un point écrit tous les vendredis</li></ul>
  </div>
  <div class="reveal"><div class="phone">
+  <span class="ex">Exemple</span>
   <img src="img/safti-logo-orange.png" alt="SAFTI">
   <div class="t">Votre maison</div><div class="s">Mis à jour aujourd'hui, 18 h 05</div>
   <div class="bar"><i></i></div><div class="s">Étape 4 sur 6</div>
@@ -226,6 +267,18 @@ footer a:hover{color:#fff}
    <div><b>Proximité</b><span>Entre Fougères, Saint-M'Hervé et Vitré</span></div>
   </div>
  </div>
+</div></section>
+
+<!-- Avis Google et vidéos « L'essai de la maison » : section à activer dès la première vente et les premières vidéos -->
+<section class="connect" id="recommander"><div class="wrap cn">
+ <div class="reveal"><div class="label">Recommander</div><h2>Vous connaissez quelqu'un <strong>qui veut vendre ?</strong></h2><p class="lead">Avec SAFTI Connect, l'application de recommandation du réseau SAFTI, vous me mettez en relation avec un proche qui a un projet. Si la vente se fait, vous êtes récompensé.</p>
+  <ol><li><span>01</span>Téléchargez l'application SAFTI Connect</li><li><span>02</span>Inscrivez-vous avec mon code conseiller</li><li><span>03</span>Transmettez le contact, avec son accord</li></ol></div>
+ <div class="code reveal"><span class="label">Mon code conseiller</span><b class="todo-code">[CODE]</b><p>À saisir lors de votre inscription dans SAFTI Connect</p></div>
+</div></section>
+
+<section id="faq"><div class="wrap fq">
+ <div class="reveal"><div class="label">Questions fréquentes</div><h2>Vendre sa maison, <strong>simplement.</strong></h2><p class="lead">Les réponses aux questions que l'on me pose le plus souvent.</p></div>
+ <div class="reveal"><details open><summary>L'estimation est-elle vraiment gratuite ?</summary><p>Oui. La première fourchette en ligne, la visite et le dossier d'estimation écrit sont gratuits et sans engagement. Vous restez libre de vendre, quand et avec qui vous voulez.</p></details><details><summary>Comment sont fixés les honoraires, et quand les payer ?</summary><p>Les honoraires sont fixés par écrit dans le mandat, selon le barème SAFTI affiché sur ce site. Ils ne sont dus qu'une fois la vente signée chez le notaire : si la vente ne se fait pas, vous ne payez rien.</p></details><details><summary>Combien de temps faut-il pour vendre ?</summary><p>Au juste prix, une maison se vend en général en quelques mois. Le premier mois est décisif : c'est là que se déplacent les acheteurs les plus motivés. Un prix trop haut au départ allonge presque toujours le délai.</p></details><details><summary>Quels diagnostics faut-il pour vendre une maison ?</summary><p>Selon les cas : DPE, état des risques, électricité et gaz si l'installation a plus de 15 ans, plomb avant 1949, amiante si le permis est antérieur à juillet 1997, termites en zone concernée et assainissement non collectif. Je vous aide à les commander au bon moment.</p></details><details><summary>Qu'est-ce qu'un conseiller immobilier SAFTI ?</summary><p>Un professionnel indépendant qui travaille au sein du réseau national SAFTI : vous avez un seul interlocuteur du début à la fin, et votre bien profite de la diffusion du réseau sur les grands portails.</p></details><details><summary>Sur quelles communes intervenez-vous ?</summary><p>Au pays de Fougères et de Vitré : Fougères, Vitré, Saint-M'Hervé, Lécousse, Javené, Romagné, Châtillon-en-Vendelais et les communes alentour. La liste complète est en bas de cette page.</p></details></div>
 </div></section>
 
 <section class="est" id="estimer"><div class="wrap">
@@ -251,7 +304,7 @@ footer a:hover{color:#fff}
   <div><img src="img/safti-logo-blanc.png" alt="SAFTI" style="height:28px;margin-bottom:22px"><p>Patrice Gras, conseiller immobilier indépendant du réseau SAFTI, au pays de Fougères et de Vitré.</p><p style="margin-top:14px"><a href="mailto:patrice.gras@safti.fr">patrice.gras@safti.fr</a><br><span class="todo">[téléphone]</span></p></div>
   <div><h5>Vendre</h5><ul><li><a href="#estimer">Estimer mon bien</a></li><li><a href="#estimer">Ma méthode</a></li><li><a href="#suivi">Le suivi en direct</a></li><li><a href="#estimer">Prendre rendez-vous</a></li></ul></div>
   <div><h5>Le marché</h5><ul><li><a href="#estimer">Prix au m²</a></li><li><a href="#estimer">Ma valeur chaque mois</a></li><li><a href="#estimer">Acheteurs en recherche</a></li></ul></div>
-  <div><h5>Patrice Gras</h5><ul><li><a href="https://www.safti.fr/votre-conseiller-safti/patrice-gras">Ma page SAFTI</a></li><li><a href="https://www.linkedin.com/in/patrice-gras-891113ba">LinkedIn</a></li></ul></div>
+  <div><h5>Patrice Gras</h5><ul><li><a href="https://www.safti.fr/votre-conseiller-safti/patrice-gras">Ma page SAFTI</a></li><li><a href="rejoindre/">Rejoindre mon équipe</a></li><li><a href="#faq">Questions fréquentes</a></li><li><a href="https://www.linkedin.com/in/patrice-gras-891113ba">LinkedIn</a></li></ul></div>
  </div>
  <div class="legal">Patrice Gras, agent commercial indépendant immatriculé au RSAC de <span class="todo">[ville]</span> sous le n° <span class="todo">[numéro]</span>, mandataire de SAFTI <span class="todo">[mentions légales SAFTI]</span>. Barème des honoraires · Mentions légales · Données personnelles · Prix : données publiques DVF.</div>
 </div></footer>
@@ -276,7 +329,8 @@ function show(i){var c=C[i];nodes.forEach(function(n,j){n.setAttribute('class',j
  document.getElementById('p9').textContent=fmt(Math.round(c[4]*90/1000)*1000)+' €';
  var l=document.getElementById('pl');l.href='/prix/'+c[0]+'/';l.textContent='Tous les prix à '+c[1];}
 show(0);
-var z=document.getElementById('zones');C.forEach(function(c){var a=document.createElement('a');a.href='/estimation-maison/'+c[0]+'/';a.appendChild(document.createTextNode(c[1]));var i=document.createElement('i');i.textContent='→';a.appendChild(i);z.appendChild(a)});
+var Z=C.map(function(c){return [c[0],c[1]]}).concat([["la-chapelle-janson","La Chapelle-Janson"],["parigne","Parigné"],["landean","Landéan"],["luitre-dompierre","Luitré-Dompierre"],["fleurigne","Fleurigné"],["la-selle-en-luitre","La Selle-en-Luitré"],["bille","Billé"],["combourtille","Combourtillé"],["saint-sauveur-des-landes","Saint-Sauveur-des-Landes"],["montreuil-des-landes","Montreuil-des-Landes"],["taillis","Taillis"],["balaze","Balazé"],["chatillon-en-vendelais","Châtillon-en-Vendelais"],["montautour","Montautour"],["erbree","Erbrée"],["poce-les-bois","Pocé-les-Bois"],["saint-christophe-des-bois","Saint-Christophe-des-Bois"]]);
+var z=document.getElementById('zones');Z.forEach(function(c){var a=document.createElement('a');a.href='/estimation-maison/'+c[0]+'/';a.appendChild(document.createTextNode(c[1]));var i=document.createElement('i');i.textContent='→';a.appendChild(i);z.appendChild(a)});
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
 document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
 if(location.search.indexOf('pos')>=0)document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')});
