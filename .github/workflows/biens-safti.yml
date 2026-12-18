@@ -1,0 +1,21 @@
+name: Biens en vente (safti.fr)
+on:
+  schedule:
+    - cron: "17 5,11,17 * * *"   # 3 fois par jour
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: biens-safti
+jobs:
+  maj:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire la page safti.fr et mettre à jour le site
+        run: python3 outils-site/maj_biens.py apercu-site-x7k2 apercu-site-x7k2/index.html
+      - name: Enregistrer s'il y a du nouveau
+        run: |
+          git add -A apercu-site-x7k2
+          if git diff --cached --quiet; then echo "Aucun changement"; exit 0; fi
+          git -c user.name="Mise a jour des biens" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Biens en vente : mise à jour depuis safti.fr"
+          git push
