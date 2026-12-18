@@ -64,6 +64,15 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.97);border-
 .three>div+div{padding-left:44px;border-left:1px solid var(--line)}
 .three .num{font-size:3rem;font-weight:300;color:var(--o);line-height:1}
 .three p{margin-bottom:26px}
+
+/* biens */
+.biens{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:60px}
+.bien img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;transition:opacity .3s}
+.bien:hover img{opacity:.9}
+.bien .meta{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:22px 0 18px;border-bottom:1px solid var(--line)}
+.bien h3{margin:0;font-size:1.25rem}.bien .prix{font-size:1.5rem;font-weight:300;color:var(--o);white-space:nowrap}
+.bien p{font-size:1rem;margin-top:12px}
+@media(max-width:1000px){.biens{grid-template-columns:1fr}}
 /* marché */
 .market{background:var(--soft)}
 .mk{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
@@ -142,7 +151,7 @@ footer a:hover{color:#fff}
 
 <header><div class="wrap nav">
  <a href="#"><img src="img/safti-logo-orange.png" alt="SAFTI"></a>
- <ul><li><a href="#vendre">Vendre</a></li><li><a href="#prix">Prix au m²</a></li><li><a href="#suivi">Suivi en direct</a></li><li><a href="#patrice">Patrice Gras</a></li></ul>
+ <ul><li><a href="#vendre">Vendre</a></li><li><a href="#biens">Biens à vendre</a></li><li><a href="#prix">Prix au m²</a></li><li><a href="#suivi">Suivi en direct</a></li><li><a href="#patrice">Patrice Gras</a></li></ul>
  <a class="btn" href="#estimer">Estimer mon bien</a>
 </div></header>
 
@@ -162,6 +171,14 @@ footer a:hover{color:#fff}
   <div><div class="num">01</div><h3>Le juste prix</h3><p>Un dossier d'estimation écrit, fondé sur les ventes signées autour de chez vous et sur l'effet réel de votre étiquette énergie.</p><a class="more" href="#estimer">Estimer mon bien</a></div>
   <div><div class="num">02</div><h3>Les bons acheteurs</h3><p>Diffusion SAFTI et grands portails, acheteurs déjà en recherche contactés en premier, visites préparées et financement vérifié.</p><a class="more" href="#estimer">Ma méthode</a></div>
   <div><div class="num">03</div><h3>Une transparence totale</h3><p>Chaque visite, chaque retour et chaque étape visibles en ligne, et un point écrit tous les vendredis.</p><a class="more" href="#suivi">Le suivi en direct</a></div>
+ </div>
+</div></section>
+
+<section id="biens"><div class="wrap">
+ <div class="reveal" style="display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap"><div><div class="label">Mes biens à vendre</div><h2>Actuellement <strong>en vente.</strong></h2></div><a class="more" href="https://www.safti.fr/votre-conseiller-safti/patrice-gras">Tous mes biens sur safti.fr</a></div>
+ <div class="biens reveal">
+  <a class="bien" href="https://www.safti.fr/votre-conseiller-safti/patrice-gras"><img src="img/contemporaine.jpg" alt="Maison contemporaine à vendre à Saint-M'Hervé, 143 m², DPE B" loading="lazy"><div class="meta"><h3>Maison contemporaine, Saint-M'Hervé</h3><span class="prix">309 000 €</span></div><p>143 m² · 4 chambres · terrain de 873 m² · DPE B</p></a>
+  <a class="bien" href="https://www.safti.fr/votre-conseiller-safti/patrice-gras"><img src="img/pierre.jpg" alt="Maison en pierre à restaurer à vendre à Saint-M'Hervé, 151 m²" loading="lazy"><div class="meta"><h3>Maison en pierre, Saint-M'Hervé</h3><span class="prix">126 000 €</span></div><p>151 m² · 4 chambres · dépendances · à restaurer</p></a>
  </div>
 </div></section>
 
