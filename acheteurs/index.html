@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ils cherchent à acheter près de chez vous · Patrice Gras, conseiller immobilier SAFTI</title>
+<meta name="description" content="De vrais acheteurs cherchent une maison ou un appartement au pays de Fougères et de Vitré. Votre bien correspond ? Écrivez-moi, je vous mets en relation.">
+<style>
+:root{--o:#EC6525;--ink:#1D1B1B;--g:#494343;--line:#e3dfdd;--bg:#faf8f7}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#fff;border-bottom:3px solid var(--o);padding:14px 20px;display:flex;align-items:center;gap:14px}header img{height:34px}header span{color:var(--g);font-size:.92rem}
+main{max-width:760px;margin:0 auto;padding:26px 20px 40px}h1{font-size:1.6rem;line-height:1.2;margin:.1em 0 .4em}.lead{color:var(--g);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card .top{background:var(--o);color:#fff;padding:12px 16px;font-weight:700;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+.card ul{list-style:none;margin:0;padding:12px 16px;flex:1}.card li{padding:5px 0;border-bottom:1px solid var(--line);font-weight:600}.card li:last-child{border:0}
+.card a{display:block;text-align:center;background:#fff;color:var(--o);border-top:1px solid var(--line);padding:11px;font-weight:700;text-decoration:none}
+.vide{background:#fff;border:1px dashed #cfc9c6;border-radius:12px;padding:20px;color:var(--g)}
+.cta{display:block;text-align:center;background:var(--o);color:#fff;text-decoration:none;border-radius:10px;padding:15px;font-weight:700;margin-top:22px}
+.legal{font-size:.8rem;color:var(--g);margin-top:18px}a{color:var(--o)}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><img src="safti-logo.png" alt="SAFTI"><span>Patrice Gras · conseiller immobilier indépendant · Fougères, Vitré, Saint-M'Hervé</span></header>
+<main>
+<h1>Ils cherchent à acheter près de chez vous</h1>
+<p class="lead">Ce sont de vrais acheteurs que j'accompagne, décrits sans leur nom. Votre maison ou votre appartement correspond ? Écrivez-moi : je vous mets en relation, sans engagement et sans mise en vente publique si vous le préférez.</p>
+<div class="grid" id="liste"></div>
+<a class="cta" href="../rdv/?src=acheteurs">Faire estimer mon bien gratuitement</a>
+<p class="legal">Profils réels, mis à jour chaque semaine, publiés avec l'accord des acheteurs et sans aucune donnée permettant de les identifier. Vous cherchez vous-même ? <a href="../club/">Inscrivez-vous au club des acheteurs</a>. Patrice Gras, agent commercial indépendant du réseau SAFTI.</p>
+</main>
+<script>
+(function(){
+var L=document.getElementById("liste");
+function eur(v){return Number(v).toLocaleString("fr-FR")+"\u00a0€"}
+fetch("acheteurs.json").then(function(r){return r.json()}).then(function(a){
+ a=a.filter(function(x){return x.actif!==false});
+ if(!a.length){var d=document.createElement("div");d.className="vide";d.textContent="Les premiers profils d'acheteurs arrivent très bientôt. Vous pouvez déjà faire estimer votre bien ci-dessous.";L.replaceWith(d);return}
+ a.forEach(function(x){var c=document.createElement("div");c.className="card";
+  var t=document.createElement("div");t.className="top";t.textContent="Cherche à "+x.commune;c.appendChild(t);
+  var u=document.createElement("ul");[x.foyer,x.bien,"Jusqu'à "+eur(x.budget),x.financement?"Financement "+x.financement:""].filter(Boolean).forEach(function(s){var li=document.createElement("li");li.textContent=s;u.appendChild(li)});c.appendChild(u);
+  var k=document.createElement("a");k.href="mailto:patrice.gras@safti.fr?subject="+encodeURIComponent("Mon bien peut intéresser l'acheteur "+x.id);k.textContent="Mon bien correspond";c.appendChild(k);L.appendChild(c)})
+}).catch(function(){});
+})();
+</script>
+</body>
+</html>

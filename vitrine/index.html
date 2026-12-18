@@ -59,6 +59,11 @@ a{color:var(--o)}
 </section>
 
 <section>
+<h2>La valeur de votre maison, chaque mois</h2>
+<p>Inscrivez-vous une fois : chaque mois, vous recevez par e-mail la valeur estimée de votre bien et ce qui bouge dans votre commune. Gratuit, sans appel, désinscription en un clic.</p>
+<div class="links"><a href="../valeur/?src=vitrine">Recevoir ma valeur chaque mois</a><a href="../acheteurs/?src=vitrine">Ils cherchent à acheter près de chez vous</a></div>
+</section>
+<section>
 <h2>Actuellement en vente à Saint-M'Hervé</h2>
 <p>Deux maisons que je vends en ce moment, présentées sur safti.fr et les principaux sites.</p>
 <div class="biens">
@@ -76,7 +81,7 @@ a{color:var(--o)}
 </ol>
 </section>
 
-<a class="cta" id="cta2" href="../estimation/?src=vitrine">Recevoir mon estimation gratuite<small>Vous ne serez appelé que si vous le demandez</small></a>
+<a class="cta" id="cta2" href="../rdv/?src=vitrine">Réserver mon rendez-vous d'estimation<small>Choisissez votre créneau en ligne · confirmation immédiate par e-mail</small></a>
 
 <section>
 <h2>Me retrouver</h2>
@@ -91,7 +96,7 @@ a{color:var(--o)}
 <script>
 // Garde la provenance (QR courrier, fiche Google, etc.) jusqu'au formulaire : ?src=xxx
 var s=new URLSearchParams(location.search).get('src');
-if(s){s=s.replace(/[^a-z0-9_-]/gi,'').slice(0,30);['cta1','cta2'].forEach(function(i){document.getElementById(i).href='../estimation/?src=vitrine-'+s;});}
+if(s){s=s.replace(/[^a-z0-9_-]/gi,'').slice(0,30);document.getElementById('cta1').href='../estimation/?src=vitrine-'+s;document.getElementById('cta2').href='../rdv/?src=vitrine-'+s;}
 </script>
 </body>
 </html>

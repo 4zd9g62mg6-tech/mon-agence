@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>La valeur de votre maison, chaque mois · Patrice Gras, conseiller immobilier SAFTI</title>
+<style>
+:root{--o:#EC6525;--ink:#1D1B1B;--g:#494343;--line:#e3dfdd;--bg:#faf8f7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#fff;border-bottom:3px solid var(--o);padding:14px 20px;display:flex;align-items:center;gap:14px}
+header img{height:34px}
+header span{color:var(--g);font-size:.92rem}
+main{max-width:620px;margin:0 auto;padding:24px 20px 40px}
+h1{font-size:1.55rem;line-height:1.25;margin:.2em 0 .4em}
+.lead{color:var(--g);margin:0 0 22px}
+form{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+label{display:block;font-weight:600;margin:14px 0 4px}
+label small{font-weight:400;color:var(--g)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #cfc9c6;border-radius:8px;background:#fff}
+textarea{min-height:90px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+[hidden]{display:none!important}
+.check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-weight:400}
+.check input{margin-top:5px;width:20px;height:20px;flex:none}
+button{margin-top:20px;width:100%;background:var(--o);color:#fff;border:0;border-radius:8px;padding:14px;font-weight:700;font-size:1.05rem;font-family:inherit;cursor:pointer}
+.legal{font-size:.8rem;color:var(--g);margin-top:18px}
+footer{max-width:620px;margin:0 auto;padding:0 20px 30px;font-size:.82rem;color:var(--g)}
+a{color:var(--o)}
+.cfg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 22px}
+.cfg h2{font-size:1.15rem;margin:0 0 4px}.cfg>p{color:var(--g);margin:0 0 6px;font-size:.92rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{width:auto;margin:0;background:#fff;color:var(--ink);border:1px solid #cfc9c6;padding:9px 13px;font-weight:600;font-size:.92rem}
+.chips button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#fff}
+.res{margin-top:18px;background:#FDF0E9;border-radius:10px;padding:16px;display:none}
+.res b.big{display:block;font-size:1.5rem;color:var(--o);line-height:1.2}.res small{color:var(--g)}
+.bar{height:10px;border-radius:5px;background:#eadfd9;margin:12px 0 4px;position:relative}.bar i{position:absolute;left:20%;right:20%;top:0;bottom:0;border-radius:5px;background:var(--o)}
+.rdv-jour{font-weight:600;font-size:.92rem;margin:10px 0 4px;color:var(--g)}.rdv-jour::first-letter{text-transform:uppercase}#rdv-box .chips button{padding:8px 12px}.rdv-aucun{width:auto!important;margin-top:12px!important;background:#fff!important;color:var(--g)!important;border:1px dashed #cfc9c6!important;font-weight:600!important;font-size:.88rem!important;padding:8px 12px!important}.rdv-aucun[aria-pressed=true]{color:var(--o)!important;border-color:var(--o)!important}
+.res ol{margin:10px 0 0;padding-left:20px}.res li{margin:3px 0}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><img src="safti-logo.png" alt="SAFTI"><span>Patrice Gras · conseiller immobilier indépendant · Saint-M'Hervé, Vitré, Fougères</span></header>
+<main>
+<h1>La valeur de votre maison, chaque mois, gratuitement</h1>
+<p class="lead">Une fois par mois, vous recevez par e-mail la valeur estimée de votre bien, calculée sur les ventes réelles enregistrées par les notaires, et ce qui a bougé dans votre commune. Sans engagement, désinscription en un clic.</p>
+<section class="cfg" id="cfg" aria-live="polite">
+<h2>1. Votre bien en 30 secondes</h2>
+<p>Calculée sur les ventes réelles de votre commune, partout en Bretagne et en Mayenne (base publique DVF). Vous voyez tout de suite une première valeur. Rien n'est envoyé tant que vous ne vous inscrivez pas.</p>
+<label for="c-com">Commune</label><input type="text" id="c-com" list="c-liste" autocomplete="off" placeholder="Nom ou code postal"><datalist id="c-liste"></datalist>
+<label>Type de bien</label><div class="chips" data-k="type"></div>
+<div class="row">
+<div><label for="c-surf">Surface habitable <small>(m²)</small></label><input type="number" id="c-surf" min="15" max="500" inputmode="numeric" placeholder="Par exemple 110"></div>
+<div id="c-ter-b"><label for="c-ter">Terrain <small>(m²)</small></label><input type="number" id="c-ter" min="0" max="100000" inputmode="numeric" placeholder="Par exemple 500"></div>
+</div>
+<label>État général</label><div class="chips" data-k="etat"></div>
+<label>Atouts <small>(facultatif)</small></label><div class="chips" id="c-atouts"></div>
+<label>DPE <small>(si vous l'avez)</small></label><div class="chips" data-k="dpe"></div>
+<div class="res" id="c-res"></div>
+</section>
+<form action="https://formsubmit.co/4e9c3e782d15235d7ca34bf0391cd0e2" method="POST">
+<input type="hidden" name="_subject" value="Inscription : la valeur de ma maison chaque mois">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="true">
+<input type="hidden" name="_next" value="https://4zd9g62mg6-tech.github.io/mon-agence/valeur/merci.html">
+<input type="hidden" name="Source" id="src" value="valeur">
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="_autoresponse" id="auto" value="Bonjour, votre inscription est bien enregistrée. Vous recevrez votre premier bilan de valeur au début du mois prochain. Pour vous désinscrire, répondez simplement « stop ». Patrice Gras, conseiller immobilier SAFTI">
+<input type="hidden" name="Première idée de prix" id="c-hidden" value="">
+<h2 style="font-size:1.15rem;margin:0 0 4px">2. Où envoyer votre bilan mensuel ?</h2>
+<div class="row">
+<div><label for="type">Type de bien</label><select id="type" name="Type de bien"><option>Maison</option><option>Appartement</option></select></div>
+<div><label for="surf">Surface <small>(m²)</small></label><input type="number" id="surf" name="Surface m²" min="0" inputmode="numeric"></div>
+</div>
+<label for="adr">Adresse du bien <small>(pour suivre les ventes autour de chez vous)</small></label>
+<input type="text" id="adr" name="Adresse du bien" required autocomplete="street-address">
+<label for="nom">Vos nom et prénom</label>
+<input type="text" id="nom" name="Nom" required autocomplete="name">
+<label for="email">Votre e-mail</label><input type="email" id="email" name="email" required autocomplete="email">
+<label class="check"><input type="checkbox" name="Accord bilan mensuel" value="Oui, bilan de valeur mensuel par e-mail" required> <span>J'accepte de recevoir chaque mois, par e-mail, le bilan de valeur de mon bien envoyé par Patrice Gras, conseiller immobilier SAFTI. Je peux me désinscrire à tout moment en répondant « stop ».</span></label>
+<button type="submit">Recevoir ma valeur chaque mois</button>
+<p class="legal">Pas d'appel, pas de SMS : uniquement ce bilan par e-mail, et une réponse si vous m'écrivez.</p>
+<p class="legal">Vos informations sont utilisées uniquement par Patrice Gras, agent commercial indépendant mandataire du réseau SAFTI, pour vous envoyer ce bilan mensuel. Elles ne sont ni vendues ni transmises à des tiers, et sont conservées au plus 3 ans après notre dernier échange. Vous pouvez à tout moment y accéder, les faire corriger ou supprimer en écrivant à <a href="mailto:patrice.gras@safti.fr">patrice.gras@safti.fr</a>. Le formulaire est transmis par le service FormSubmit.</p>
+</form>
+</main>
+<footer>Patrice Gras · EI · Agent commercial mandataire de SAFTI, immatriculé au RSAC de Rennes sous le n° 131 421 554 · <a href="https://www.safti.fr/votre-conseiller-safti/patrice-gras">ma page conseiller SAFTI</a></footer>
+<script>var s=new URLSearchParams(location.search).get('src');if(s)document.getElementById('src').value=s.replace(/[^a-z0-9_-]/gi,'').slice(0,40);</script>
+<script>window.PRIX_URL="../estimation/prix.json"</script><script src="../estimation/calcul.js"></script>
+</body>
+</html>
