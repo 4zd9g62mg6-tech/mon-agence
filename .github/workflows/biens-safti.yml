@@ -13,11 +13,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Lire la page safti.fr et mettre à jour le site
         run: |
-          python3 outils-site/maj_biens.py vitrine vitrine/index.html
-          python3 outils-site/maj_biens.py apercu-site-x7k2 apercu-site-x7k2/index.html
+          python3 outils-site/maj_biens.py . index.html
       - name: Enregistrer s'il y a du nouveau
         run: |
-          git add -A vitrine apercu-site-x7k2
+          git add -A index.html biens.json img/biens
           if git diff --cached --quiet; then echo "Aucun changement"; exit 0; fi
           git -c user.name="Mise a jour des biens" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Biens en vente : mise à jour depuis safti.fr"
           git push
