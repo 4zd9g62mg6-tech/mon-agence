@@ -211,6 +211,51 @@ footer a:hover{color:#fff}
 .tel{margin-top:30px;font-size:1.02rem}.tel a{color:var(--ink);font-weight:600;border-bottom:1px solid var(--o)}
 @media(max-width:1000px){.alerte{grid-template-columns:1fr;gap:30px;padding:32px 24px}.form .row{grid-template-columns:1fr;gap:24px}.paths .wrap{grid-template-columns:1fr}}
 @media(min-width:1001px) and (max-width:1250px){.paths .wrap{grid-template-columns:1fr 1fr}}
+/* ===== finition premium (v7) ===== */
+:root{--soft:#f7f3ef;--taupe:#9b8c82;--line:#ebe4de}
+body{line-height:1.85}
+.wrap{max-width:1240px}
+section{padding:170px 0}
+.label{display:flex;align-items:center;gap:16px;font-size:.72rem;font-weight:600;letter-spacing:.32em;color:var(--taupe)}
+.label:before{content:"";width:32px;height:1px;background:var(--o);flex:none}
+.paths .label,.code .label{display:flex}
+h1,h2{font-weight:300;letter-spacing:-.03em}
+h2{font-size:clamp(2.1rem,3.4vw,3.05rem);line-height:1.15;margin:26px 0 28px}
+h1 strong,h2 strong{font-weight:300;color:var(--taupe)}
+.hero h1 em{font-weight:300;color:var(--o)}
+.lead{font-weight:300;font-size:1.16rem}
+.btn{font-size:.76rem;letter-spacing:.22em;padding:20px 38px}
+.more{font-size:.76rem;letter-spacing:.22em;border-bottom-width:1px;padding-bottom:7px}
+header{transition:box-shadow .4s,background .4s}
+header.sc{box-shadow:0 10px 40px rgba(29,27,27,.05)}
+.nav .btn{padding:15px 26px;font-size:.72rem}
+.hero{background:linear-gradient(90deg,#fff 58%,#f6eee8 58%)}
+.portrait img{animation:pz 2.4s ease both}
+@keyframes pz{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+.portrait:before{border-width:1px}
+.portrait figcaption span{font-size:.98rem;color:var(--taupe)}
+.trust{background:#fff}
+.trust .wrap{justify-content:center;gap:0}
+.trust span{font-size:.86rem;letter-spacing:.04em;color:var(--taupe);padding:0 34px}
+.trust span:before{display:none}
+.trust span+span{border-left:1px solid var(--line)}
+.paths b{font-size:1.25rem}
+.three{border-top:0;gap:0}
+.three .num{font-size:.85rem;font-weight:600;letter-spacing:.24em;padding-bottom:22px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.three>div{padding-top:0}
+h3{font-size:1.18rem}
+.bien .ph{overflow:hidden;display:block}
+.bien img{transition:transform 1.6s ease,opacity .3s}
+.bien:hover img{transform:scale(1.025);opacity:1}
+.bien .prix{font-weight:300;color:var(--ink);font-size:1.35rem}
+.figure b{font-weight:300}
+.figure .main b{font-weight:400}
+.c circle{stroke-width:1}
+.phone{box-shadow:0 60px 120px rgba(29,27,27,.07)}
+.facts b{font-size:1rem}
+footer{padding:120px 0 56px}
+@media(max-width:1000px){section{padding:100px 0}.trust .wrap{flex-direction:column;align-items:flex-start;gap:8px}.trust span{padding:0}.trust span+span{border-left:0}.hero{background:#fff}}
+.paths .label:before{display:none}.paths .label{letter-spacing:.24em}.code .label{justify-content:center}.code .label:before{display:none}
 </style>
 </head>
 <body>
@@ -219,7 +264,7 @@ footer a:hover{color:#fff}
 <header><div class="wrap nav">
  <a href="#"><img src="img/safti-logo-orange.png" alt="SAFTI"></a>
  <ul><li><a href="#vendre">Vendre</a></li><li><a href="#biens">Acheter</a></li><li><a href="#prix">Prix au m²</a></li><li><a href="#patrice">Patrice Gras</a></li><li><a href="rejoindre/">Rejoindre l'équipe</a></li></ul>
- <a class="ghost" href="https://4zd9g62mg6-tech.github.io/mon-agence/rdv/">Prendre rendez-vous</a><a class="btn" href="#estimer">Estimer mon bien</a>
+ <a class="btn" href="#estimer">Estimer mon bien</a>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -393,6 +438,7 @@ var z=document.getElementById('zones');Z.forEach(function(c){var a=document.crea
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
 document.querySelectorAll('.reveal').forEach(function(e){io.observe(e)});
 if(location.search.indexOf('pos')>=0)document.querySelectorAll('.reveal').forEach(function(e){e.classList.add('in')});
+window.addEventListener('scroll',function(){document.querySelector('header').classList.toggle('sc',scrollY>20)},{passive:true});
 </script>
 </body>
 </html>

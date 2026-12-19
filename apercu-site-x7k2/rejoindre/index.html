@@ -186,6 +186,51 @@ footer a:hover{color:#fff}
 .sf li b{color:var(--ink);font-weight:600}
 .sf .src{font-size:.88rem;margin-top:50px}
 @media(max-width:1000px){.sf{grid-template-columns:1fr}.sf>div,.sf>div+div{padding:36px 0 0;border-left:0}}
+/* ===== finition premium (v7) ===== */
+:root{--soft:#f7f3ef;--taupe:#9b8c82;--line:#ebe4de}
+body{line-height:1.85}
+.wrap{max-width:1240px}
+section{padding:170px 0}
+.label{display:flex;align-items:center;gap:16px;font-size:.72rem;font-weight:600;letter-spacing:.32em;color:var(--taupe)}
+.label:before{content:"";width:32px;height:1px;background:var(--o);flex:none}
+.paths .label,.code .label{display:flex}
+h1,h2{font-weight:300;letter-spacing:-.03em}
+h2{font-size:clamp(2.1rem,3.4vw,3.05rem);line-height:1.15;margin:26px 0 28px}
+h1 strong,h2 strong{font-weight:300;color:var(--taupe)}
+.hero h1 em{font-weight:300;color:var(--o)}
+.lead{font-weight:300;font-size:1.16rem}
+.btn{font-size:.76rem;letter-spacing:.22em;padding:20px 38px}
+.more{font-size:.76rem;letter-spacing:.22em;border-bottom-width:1px;padding-bottom:7px}
+header{transition:box-shadow .4s,background .4s}
+header.sc{box-shadow:0 10px 40px rgba(29,27,27,.05)}
+.nav .btn{padding:15px 26px;font-size:.72rem}
+.hero{background:linear-gradient(90deg,#fff 58%,#f6eee8 58%)}
+.portrait img{animation:pz 2.4s ease both}
+@keyframes pz{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+.portrait:before{border-width:1px}
+.portrait figcaption span{font-size:.98rem;color:var(--taupe)}
+.trust{background:#fff}
+.trust .wrap{justify-content:center;gap:0}
+.trust span{font-size:.86rem;letter-spacing:.04em;color:var(--taupe);padding:0 34px}
+.trust span:before{display:none}
+.trust span+span{border-left:1px solid var(--line)}
+.paths b{font-size:1.25rem}
+.three{border-top:0;gap:0}
+.three .num{font-size:.85rem;font-weight:600;letter-spacing:.24em;padding-bottom:22px;margin-bottom:26px;border-bottom:1px solid var(--line)}
+.three>div{padding-top:0}
+h3{font-size:1.18rem}
+.bien .ph{overflow:hidden;display:block}
+.bien img{transition:transform 1.6s ease,opacity .3s}
+.bien:hover img{transform:scale(1.025);opacity:1}
+.bien .prix{font-weight:300;color:var(--ink);font-size:1.35rem}
+.figure b{font-weight:300}
+.figure .main b{font-weight:400}
+.c circle{stroke-width:1}
+.phone{box-shadow:0 60px 120px rgba(29,27,27,.07)}
+.facts b{font-size:1rem}
+footer{padding:120px 0 56px}
+@media(max-width:1000px){section{padding:100px 0}.trust .wrap{flex-direction:column;align-items:flex-start;gap:8px}.trust span{padding:0}.trust span+span{border-left:0}.hero{background:#fff}}
+.paths .label:before{display:none}.paths .label{letter-spacing:.24em}.code .label{justify-content:center}.code .label:before{display:none}
 </style>
 </head>
 <body>
@@ -201,7 +246,7 @@ footer a:hover{color:#fff}
   <div class="label">Rejoindre mon équipe · Vitré · Fougères</div>
   <h1 style="font-size:clamp(2.4rem,4.2vw,3.8rem)">Devenez conseiller immobilier,<br><em>bien accompagné.</em></h1>
   <p class="lead">Vous cherchez un métier indépendant, utile et ancré dans votre territoire ? Je recrute des conseillers immobiliers SAFTI à Vitré, Fougères et alentours, et je les accompagne personnellement.</p>
-  <div class="actions"><a class="btn" href="#contact">Échanger sans engagement</a><a class="more" href="#pourquoi">Ce que je vous apporte</a><a class="more" href="#safti">La formation SAFTI</a></div>
+  <div class="actions"><a class="btn" href="#contact">Échanger sans engagement</a><a class="more" href="#safti">La formation SAFTI</a></div>
  </div>
  <figure class="portrait"><img src="../img/patrice-gras.jpg" alt="Patrice Gras, conseiller immobilier SAFTI"><figcaption><b>Patrice Gras</b> · conseiller immobilier SAFTI</figcaption></figure>
 </div></section>
@@ -252,5 +297,6 @@ footer a:hover{color:#fff}
  <div class="legal">Patrice Gras, EI, agent commercial indépendant immatriculé au RSAC de Rennes sous le n° 131 421 554, mandataire de SAFTI (carte professionnelle n° CPI 3101 2018 000 025 936, CCI de Toulouse). <a href="https://www.safti.fr/bareme" target="_blank" rel="noopener">Barème des honoraires</a> · <a href="../mentions-legales/">Mentions légales</a> · <a href="../confidentialite/">Confidentialité</a> · <a href="../cookies/">Cookies</a> · <a href="../conditions-utilisation/">Conditions d'utilisation</a> · <a href="../informations-consommateur/">Informations consommateur</a> · Prix : données publiques DVF.</div>
 </div></footer>
 
+<script>window.addEventListener('scroll',function(){document.querySelector('header').classList.toggle('sc',scrollY>20)},{passive:true});</script>
 </body>
 </html>
