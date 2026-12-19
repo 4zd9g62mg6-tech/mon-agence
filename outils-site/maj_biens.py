@@ -9,7 +9,7 @@ Usage : python3 maj_biens.py DOSSIER_DU_SITE [page.html ...]
 Sans changement, rien n'est réécrit. En cas d'échec de lecture, le site
 garde la liste précédente et le script s'arrête en erreur (visible dans GitHub).
 """
-import html, json, os, re, sys, urllib.request
+import html, json, os, re, sys, urllib.parse, urllib.request
 
 PAGE = "https://www.safti.fr/votre-conseiller-safti/patrice-gras"
 UA = {"User-Agent": "Mozilla/5.0 (site de Patrice Gras, mise a jour de ses annonces)"}
@@ -100,14 +100,18 @@ def bloc_html(biens):
         statut = '<span class="statut">%s</span>' % e(b["statut"]) if b["statut"] else ""
         img = ('<img src="img/biens/%s.jpg" alt="%s à vendre à %s, %s" loading="lazy" width="800" height="600">'
                % (b["ref"], e(b["type"]), e(b["ville"]), e(", ".join(details))))
+        sujet = urllib.parse.quote("Visite : %s, %s € (réf. %s)" % (titre, nb(b["prix"]) if b["prix"] else "", b["ref"]))
         out.append(
-            '<a class="bien" href="%s" target="_blank" rel="noopener">'
-            '<div class="ph">%s%s</div>'
+            '<article class="bien">'
+            '<a class="ph" href="%s" target="_blank" rel="noopener">%s%s</a>'
             '<div class="meta"><h3>%s</h3><span class="prix">%s €</span></div>'
-            '<p class="det">%s</p>%s</a>'
+            '<p class="det">%s</p>%s'
+            '<p class="act"><a href="%s" target="_blank" rel="noopener">Voir l\'annonce</a>'
+            '<a href="mailto:patrice.gras@safti.fr?subject=%s">Demander une visite</a></p></article>'
             % (e(b["url"]), img, statut, e(titre), nb(b["prix"]) if b["prix"] else "",
                e(" · ".join(details)),
-               '<p class="acc">%s</p>' % e(b["accroche"]) if b["accroche"] else ""))
+               '<p class="acc">%s</p>' % e(b["accroche"]) if b["accroche"] else "",
+               e(b["url"]), sujet))
     out.append("</div>")
     return "".join(out)
 
