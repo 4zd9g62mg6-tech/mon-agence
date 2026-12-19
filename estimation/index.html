@@ -6,43 +6,57 @@
 <meta name="robots" content="noindex">
 <title>Estimation gratuite de votre bien · Patrice Gras, conseiller immobilier SAFTI</title>
 <style>
-:root{--o:#EC6525;--ink:#1D1B1B;--g:#494343;--line:#e3dfdd;--bg:#faf8f7}
+@font-face{font-family:"Open Sans";font-style:normal;font-weight:300 600;font-display:swap;src:url(open-sans-latin.woff2) format("woff2")}
+:root{color-scheme:light;--o:#EC6525;--ink:#1D1B1B;--g:#494343;--taupe:#9b8c82;--line:#ebe4de;--bg:#f7f3ef}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{background:#fff;border-bottom:3px solid var(--o);padding:14px 20px;display:flex;align-items:center;gap:14px}
-header img{height:34px}
-header span{color:var(--g);font-size:.92rem}
-main{max-width:620px;margin:0 auto;padding:24px 20px 40px}
-h1{font-size:1.55rem;line-height:1.25;margin:.2em 0 .4em}
-.lead{color:var(--g);margin:0 0 22px}
-form{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
-label{display:block;font-weight:600;margin:14px 0 4px}
-label small{font-weight:400;color:var(--g)}
-input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #cfc9c6;border-radius:8px;background:#fff}
-textarea{min-height:90px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.75 "Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.hd{max-width:1080px;margin:0 auto;padding:0 28px;height:84px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+header img{height:28px;display:block}
+header span{color:var(--taupe);font-size:.85rem;text-align:right;line-height:1.4}
+header span b{display:block;color:var(--ink);font-weight:600}
+.intro{background:linear-gradient(180deg,#f6eee8 0,#fff 100%)}
+main{max-width:720px;margin:0 auto;padding:64px 28px 60px}
+.kicker{display:flex;align-items:center;gap:16px;font-size:.72rem;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--taupe)}
+.kicker:before{content:"";width:32px;height:1px;background:var(--o)}
+h1{font-size:clamp(2rem,4.6vw,2.9rem);font-weight:300;letter-spacing:-.03em;line-height:1.15;margin:22px 0 20px}
+.lead{color:var(--g);font-weight:300;font-size:1.1rem;margin:0 0 44px}
+form{background:#fff;border:1px solid var(--line);padding:40px}
+label{display:block;font-size:.72rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe);margin:26px 0 6px}
+label small{font-weight:400;letter-spacing:.05em;text-transform:none;color:var(--taupe)}
+input[type=text],input[type=email],input[type=tel],input[type=number],select,textarea{width:100%;font:inherit;font-weight:300;font-size:1.05rem;padding:10px 0;border:0;border-bottom:1px solid #cfc7c3;border-radius:0;background:transparent;color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+input:focus,select:focus,textarea:focus{border-color:var(--o)}
+textarea{min-height:90px;border:1px solid #cfc7c3;padding:12px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 [hidden]{display:none!important}
-.check{display:flex;gap:10px;align-items:flex-start;margin-top:18px;font-weight:400}
-.check input{margin-top:5px;width:20px;height:20px;flex:none}
-button{margin-top:20px;width:100%;background:var(--o);color:#fff;border:0;border-radius:8px;padding:14px;font-weight:700;font-size:1.05rem;font-family:inherit;cursor:pointer}
-.legal{font-size:.8rem;color:var(--g);margin-top:18px}
-footer{max-width:620px;margin:0 auto;padding:0 20px 30px;font-size:.82rem;color:var(--g)}
-a{color:var(--o)}
-.cfg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 22px}
-.cfg h2{font-size:1.15rem;margin:0 0 4px}.cfg>p{color:var(--g);margin:0 0 6px;font-size:.92rem}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{width:auto;margin:0;background:#fff;color:var(--ink);border:1px solid #cfc9c6;padding:9px 13px;font-weight:600;font-size:.92rem}
+.check{display:flex;gap:12px;align-items:flex-start;margin-top:26px;font-size:.95rem;font-weight:400;letter-spacing:0;text-transform:none;color:var(--g);line-height:1.6}
+.check input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--o)}
+button{margin-top:30px;width:100%;background:var(--o);color:#fff;border:0;border-radius:0;padding:20px;font-weight:600;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-family:inherit;cursor:pointer;transition:background .3s}
+button:hover{background:#d4551a}
+.legal{font-size:.82rem;color:var(--taupe);margin-top:18px;line-height:1.65}
+footer{border-top:1px solid var(--line);margin-top:20px}
+.ft{max-width:720px;margin:0 auto;padding:30px 28px 50px;font-size:.82rem;color:var(--taupe);line-height:1.8}
+a{color:var(--ink);text-decoration-color:var(--o);text-underline-offset:3px}
+.site{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin:50px 0 0;padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.site p{margin:0;color:var(--g);font-weight:300}
+.site a{font-size:.76rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid var(--o);padding-bottom:6px}
+.cfg{background:var(--bg);padding:40px;margin:0 0 34px}
+.cfg h2{font-size:1.4rem;font-weight:300;letter-spacing:-.02em;margin:0 0 8px}.cfg>p{color:var(--g);margin:0 0 6px;font-size:.95rem;font-weight:300}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{width:auto;margin:0;background:#fff;color:var(--ink);border:1px solid #d9d0ca;padding:9px 15px;font-weight:400;font-size:.9rem;letter-spacing:0;text-transform:none}
+.chips button:hover{background:#fff;border-color:var(--o)}
 .chips button[aria-pressed=true]{background:var(--o);border-color:var(--o);color:#fff}
-.res{margin-top:18px;background:#FDF0E9;border-radius:10px;padding:16px;display:none}
-.res b.big{display:block;font-size:1.5rem;color:var(--o);line-height:1.2}.res small{color:var(--g)}
-.bar{height:10px;border-radius:5px;background:#eadfd9;margin:12px 0 4px;position:relative}.bar i{position:absolute;left:20%;right:20%;top:0;bottom:0;border-radius:5px;background:var(--o)}
-.rdv-jour{font-weight:600;font-size:.92rem;margin:10px 0 4px;color:var(--g)}.rdv-jour::first-letter{text-transform:uppercase}#rdv-box .chips button{padding:8px 12px}.rdv-aucun{width:auto!important;margin-top:12px!important;background:#fff!important;color:var(--g)!important;border:1px dashed #cfc9c6!important;font-weight:600!important;font-size:.88rem!important;padding:8px 12px!important}.rdv-aucun[aria-pressed=true]{color:var(--o)!important;border-color:var(--o)!important}
-.res ol{margin:10px 0 0;padding-left:20px}.res li{margin:3px 0}
-@media(max-width:520px){.row{grid-template-columns:1fr}}
+.res{margin-top:26px;background:#fff;border-left:2px solid var(--o);padding:22px 24px;display:none}
+.res b.big{display:block;font-size:1.9rem;font-weight:300;color:var(--ink);line-height:1.2;margin:4px 0}.res small{color:var(--g)}
+.bar{height:3px;background:#eadfd9;margin:14px 0 8px;position:relative}.bar i{position:absolute;left:20%;right:20%;top:0;bottom:0;background:var(--o)}
+.rdv-jour{font-weight:600;font-size:.88rem;margin:14px 0 6px;color:var(--g)}.rdv-jour::first-letter{text-transform:uppercase}#rdv-box .chips button{padding:8px 12px}.rdv-aucun{width:auto!important;margin-top:12px!important;background:#fff!important;color:var(--g)!important;border:1px dashed #cfc7c3!important;font-weight:400!important;font-size:.88rem!important;padding:8px 12px!important;letter-spacing:0!important;text-transform:none!important}.rdv-aucun[aria-pressed=true]{color:var(--o)!important;border-color:var(--o)!important}
+.res ol{margin:12px 0 0;padding-left:20px;color:var(--g)}.res li{margin:4px 0}
+@media(max-width:560px){.row{grid-template-columns:1fr;gap:0}form,.cfg{padding:26px 20px}main{padding-top:44px}header span{display:none}}
 </style>
 </head>
 <body>
-<header><img src="safti-logo.png" alt="SAFTI"><span>Patrice Gras · conseiller immobilier indépendant · Saint-M'Hervé, Vitré, Fougères</span></header>
-<main>
+<header><div class="hd"><img src="safti-logo-orange.png" alt="SAFTI"><span><b>Patrice Gras</b>Conseiller immobilier · Fougères, Vitré, Saint-M'Hervé</span></div></header>
+<div class="intro"><main>
+<div class="kicker">Estimation gratuite</div>
 <h1>Recevez l'estimation de votre bien, gratuite et sans engagement</h1>
 <p class="lead">Quelques informations suffisent. Vous recevez tout de suite un e-mail de confirmation, et vous pouvez choisir votre rendez-vous directement sur cette page. Vous ne serez appelé que si vous cochez la case prévue.</p>
 <section class="cfg" id="cfg" aria-live="polite">
@@ -92,8 +106,9 @@ a{color:var(--o)}
 <button type="submit">Recevoir mon estimation</button>
 <p class="legal">Vos informations sont utilisées uniquement par Patrice Gras, agent commercial indépendant mandataire du réseau SAFTI, pour répondre à votre demande d'estimation. Elles ne sont ni vendues ni transmises à des tiers, et sont conservées au plus 3 ans après notre dernier échange. Vous pouvez à tout moment y accéder, les faire corriger ou supprimer en écrivant à <a href="mailto:patrice.gras@safti.fr">patrice.gras@safti.fr</a>. Le formulaire est transmis par le service FormSubmit.</p>
 </form>
-</main>
-<footer>Patrice Gras · EI · Agent commercial mandataire de SAFTI, immatriculé au RSAC de Rennes sous le n° 131 421 554 · <a href="https://www.safti.fr/votre-conseiller-safti/patrice-gras">ma page conseiller SAFTI</a></footer>
+<div class="site"><p>Découvrez ma façon de vendre, les prix réels et les biens en vente.</p><a id="lien-site" href="https://4zd9g62mg6-tech.github.io/mon-agence/vitrine/">Découvrir mon site</a></div>
+</main></div>
+<footer><div class="ft">Patrice Gras · EI · Agent commercial mandataire de SAFTI, immatriculé au RSAC de Rennes sous le n° 131 421 554 · <a href="https://www.safti.fr/votre-conseiller-safti/patrice-gras">ma page conseiller SAFTI</a></div></footer>
 <script>var s=new URLSearchParams(location.search).get('src');if(s)document.getElementById('src').value=s.slice(0,40);</script>
 <script src="calcul.js"></script>
 <script src="../rdv/rdv.js"></script>
