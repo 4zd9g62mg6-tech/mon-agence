@@ -10,7 +10,7 @@ function heure(h){return h.replace(":"," h ").replace(" h 00"," h")}
 function choix(b,txt){box.querySelectorAll("button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});val.value=txt}
 /* Règles des tournées (mêmes que creneaux.py) ; occupes.json = créneaux déjà pris, mis à jour par l'agence. */
 var TOURNEES={2:["Fougères et alentours",["14:00","14:45","15:30"]],4:["Saint-M'Hervé, Vitré et alentours",["17:00","17:45"]]};
-var FERMES=["2026-12-24","2026-12-25","2026-12-31","2027-01-01","2027-03-29","2027-05-01","2027-05-06","2027-05-08","2027-05-17","2027-07-14","2027-08-15","2027-11-01","2027-11-11","2027-12-24","2027-12-25","2027-12-31","2028-01-01"];
+var FERMES=["2026-12-23","2026-12-24","2026-12-25","2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-03-29","2027-05-01","2027-05-06","2027-05-08","2027-05-17","2027-07-14","2027-08-15","2027-11-01","2027-11-11","2027-12-24","2027-12-25","2027-12-31","2028-01-01"];
 function iso(x){return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0")}
 function affiche(pris){
  var parJour={},jours=[],t=new Date();t.setHours(12,0,0,0);
