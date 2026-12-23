@@ -1,4 +1,4 @@
-name: Biens en vente (safti.fr)
+name: Biens en vente et repère du jour
 on:
   schedule:
     - cron: "17 5,11,17 * * *"   # 3 fois par jour
@@ -12,11 +12,19 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Lire la page safti.fr et mettre à jour le site
+        id: biens
         run: |
           python3 outils-site/maj_biens.py . index.html
+      - name: Afficher le repère de prix du jour
+        if: always()
+        run: |
+          # lecture de safti.fr ratée : on garde la liste de biens précédente
+          if [ "${{ steps.biens.outcome }}" != "success" ]; then git checkout -- . && git clean -fdq img/biens; fi
+          python3 outils-site/repere_du_jour.py index.html outils-site/reperes.json
       - name: Enregistrer s'il y a du nouveau
+        if: always()
         run: |
           git add -A index.html biens.json img/biens
           if git diff --cached --quiet; then echo "Aucun changement"; exit 0; fi
-          git -c user.name="Mise a jour des biens" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Biens en vente : mise à jour depuis safti.fr"
+          git -c user.name="Mise a jour des biens" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Accueil : biens en vente et repère du jour"
           git push

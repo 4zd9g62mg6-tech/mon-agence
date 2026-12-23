@@ -1,0 +1,401 @@
+{
+ "_origine": "Fabriqué par reperes.py à partir de dvf.json (données publiques DVF).",
+ "reperes": [
+  {
+   "page": "lecousse",
+   "texte": "À Lécousse, <b>40 maisons</b> vendues en un an, pour un prix médian de <b>213 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2025 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Lécousse"
+  },
+  {
+   "page": "fougeres",
+   "texte": "À Fougères, <b>136 maisons</b> vendues en un an, pour un prix médian de <b>170 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2025 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Fougères"
+  },
+  {
+   "page": "javene",
+   "texte": "À Javené, <b>24 maisons</b> vendues en un an, pour un prix médian de <b>215 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2025 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Javené"
+  },
+  {
+   "page": "romagne",
+   "texte": "À Romagné, <b>31 maisons</b> vendues en un an, pour un prix médian de <b>185 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2025 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Romagné"
+  },
+  {
+   "page": "beauce",
+   "texte": "À Beaucé, <b>17 maisons</b> vendues en un an, pour un prix médian de <b>207 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2025 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Beaucé"
+  },
+  {
+   "page": "laignelet",
+   "texte": "À Laignelet, <b>15 maisons</b> vendues en un an, pour un prix médian de <b>209 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2025 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Laignelet"
+  },
+  {
+   "page": "saint-mherve",
+   "texte": "À Saint-M'Hervé, <b>20 maisons</b> vendues en un an, pour un prix médian de <b>210 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2025 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Saint-M'Hervé"
+  },
+  {
+   "page": "vitre",
+   "texte": "À Vitré, <b>121 maisons</b> vendues en un an, pour un prix médian de <b>250 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2025 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Vitré"
+  },
+  {
+   "page": "la-chapelle-fleurigne",
+   "texte": "À La Chapelle-Fleurigné, <b>27 maisons</b> vendues en un an, pour un prix médian de <b>190 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2025 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à La Chapelle-Fleurigné"
+  },
+  {
+   "page": "parigne",
+   "texte": "À Parigné, <b>15 maisons</b> vendues en un an, pour un prix médian de <b>188 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2025 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Parigné"
+  },
+  {
+   "page": "balaze",
+   "texte": "À Balazé, <b>27 maisons</b> vendues en un an, pour un prix médian de <b>180 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2025 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Balazé"
+  },
+  {
+   "page": "luitre-dompierre",
+   "texte": "À Luitré-Dompierre, <b>12 maisons</b> vendues en un an, pour un prix médian de <b>132 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2025 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Luitré-Dompierre"
+  },
+  {
+   "page": "chatillon-en-vendelais",
+   "texte": "À Châtillon-en-Vendelais, <b>21 maisons</b> vendues en un an, pour un prix médian de <b>134 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2025 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Châtillon-en-Vendelais"
+  },
+  {
+   "page": "erbree",
+   "texte": "À Erbrée, <b>14 maisons</b> vendues en un an, pour un prix médian de <b>206 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2025 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Erbrée"
+  },
+  {
+   "page": "laignelet",
+   "texte": "À Laignelet, la moitié des maisons se vendent entre <b>1 440&nbsp;€/m²</b> et <b>2 300&nbsp;€/m²</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Laignelet"
+  },
+  {
+   "page": "saint-mherve",
+   "texte": "À Saint-M'Hervé, la moitié des maisons se vendent entre <b>1 580&nbsp;€/m²</b> et <b>2 170&nbsp;€/m²</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Saint-M'Hervé"
+  },
+  {
+   "page": "vitre",
+   "texte": "À Vitré, la moitié des maisons se vendent entre <b>2 120&nbsp;€/m²</b> et <b>2 880&nbsp;€/m²</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Vitré"
+  },
+  {
+   "page": "la-chapelle-fleurigne",
+   "texte": "À La Chapelle-Fleurigné, la moitié des maisons se vendent entre <b>1 390&nbsp;€/m²</b> et <b>1 910&nbsp;€/m²</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à La Chapelle-Fleurigné"
+  },
+  {
+   "page": "parigne",
+   "texte": "À Parigné, la moitié des maisons se vendent entre <b>1 340&nbsp;€/m²</b> et <b>2 220&nbsp;€/m²</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Parigné"
+  },
+  {
+   "page": "balaze",
+   "texte": "À Balazé, la moitié des maisons se vendent entre <b>1 420&nbsp;€/m²</b> et <b>2 320&nbsp;€/m²</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Balazé"
+  },
+  {
+   "page": "luitre-dompierre",
+   "texte": "À Luitré-Dompierre, la moitié des maisons se vendent entre <b>980&nbsp;€/m²</b> et <b>1 700&nbsp;€/m²</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Luitré-Dompierre"
+  },
+  {
+   "page": "chatillon-en-vendelais",
+   "texte": "À Châtillon-en-Vendelais, la moitié des maisons se vendent entre <b>1 220&nbsp;€/m²</b> et <b>1 870&nbsp;€/m²</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Châtillon-en-Vendelais"
+  },
+  {
+   "page": "erbree",
+   "texte": "À Erbrée, la moitié des maisons se vendent entre <b>1 640&nbsp;€/m²</b> et <b>2 310&nbsp;€/m²</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Erbrée"
+  },
+  {
+   "page": "fougeres",
+   "texte": "À Fougères, la moitié des maisons se vendent entre <b>1 570&nbsp;€/m²</b> et <b>2 380&nbsp;€/m²</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Fougères"
+  },
+  {
+   "page": "lecousse",
+   "texte": "À Lécousse, la moitié des maisons se vendent entre <b>1 830&nbsp;€/m²</b> et <b>2 640&nbsp;€/m²</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Lécousse"
+  },
+  {
+   "page": "javene",
+   "texte": "À Javené, la moitié des maisons se vendent entre <b>1 680&nbsp;€/m²</b> et <b>2 360&nbsp;€/m²</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Javené"
+  },
+  {
+   "page": "romagne",
+   "texte": "À Romagné, la moitié des maisons se vendent entre <b>1 530&nbsp;€/m²</b> et <b>2 140&nbsp;€/m²</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Romagné"
+  },
+  {
+   "page": "beauce",
+   "texte": "À Beaucé, la moitié des maisons se vendent entre <b>1 540&nbsp;€/m²</b> et <b>2 140&nbsp;€/m²</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Beaucé"
+  },
+  {
+   "page": "balaze",
+   "texte": "À Balazé, une maison de moins de 80&nbsp;m² se vend en médiane <b>130 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Balazé"
+  },
+  {
+   "page": "luitre-dompierre",
+   "texte": "À Luitré-Dompierre, une maison de moins de 80&nbsp;m² se vend en médiane <b>80 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Luitré-Dompierre"
+  },
+  {
+   "page": "chatillon-en-vendelais",
+   "texte": "À Châtillon-en-Vendelais, une maison de moins de 80&nbsp;m² se vend en médiane <b>84 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Châtillon-en-Vendelais"
+  },
+  {
+   "page": "erbree",
+   "texte": "À Erbrée, une maison de moins de 80&nbsp;m² se vend en médiane <b>150 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Erbrée"
+  },
+  {
+   "page": "fougeres",
+   "texte": "À Fougères, une maison de moins de 80&nbsp;m² se vend en médiane <b>133 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Fougères"
+  },
+  {
+   "page": "lecousse",
+   "texte": "À Lécousse, une maison de moins de 80&nbsp;m² se vend en médiane <b>146 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Lécousse"
+  },
+  {
+   "page": "javene",
+   "texte": "À Javené, une maison de 80 à 110&nbsp;m² se vend en médiane <b>203 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Javené"
+  },
+  {
+   "page": "romagne",
+   "texte": "À Romagné, une maison de moins de 80&nbsp;m² se vend en médiane <b>100 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Romagné"
+  },
+  {
+   "page": "beauce",
+   "texte": "À Beaucé, une maison de 80 à 110&nbsp;m² se vend en médiane <b>179 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Beaucé"
+  },
+  {
+   "page": "laignelet",
+   "texte": "À Laignelet, une maison de 80 à 110&nbsp;m² se vend en médiane <b>175 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Laignelet"
+  },
+  {
+   "page": "saint-mherve",
+   "texte": "À Saint-M'Hervé, une maison de 80 à 110&nbsp;m² se vend en médiane <b>182 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Saint-M'Hervé"
+  },
+  {
+   "page": "vitre",
+   "texte": "À Vitré, une maison de moins de 80&nbsp;m² se vend en médiane <b>180 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Vitré"
+  },
+  {
+   "page": "la-chapelle-fleurigne",
+   "texte": "À La Chapelle-Fleurigné, une maison de moins de 80&nbsp;m² se vend en médiane <b>124 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à La Chapelle-Fleurigné"
+  },
+  {
+   "page": "parigne",
+   "texte": "À Parigné, une maison de 80 à 110&nbsp;m² se vend en médiane <b>188 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Parigné"
+  },
+  {
+   "page": "lecousse",
+   "texte": "À Lécousse, une maison de 80 à 110&nbsp;m² se vend en médiane <b>208 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Lécousse"
+  },
+  {
+   "page": "javene",
+   "texte": "À Javené, une maison de 110 à 140&nbsp;m² se vend en médiane <b>246 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Javené"
+  },
+  {
+   "page": "romagne",
+   "texte": "À Romagné, une maison de 80 à 110&nbsp;m² se vend en médiane <b>182 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Romagné"
+  },
+  {
+   "page": "beauce",
+   "texte": "À Beaucé, une maison de 110 à 140&nbsp;m² se vend en médiane <b>241 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Beaucé"
+  },
+  {
+   "page": "laignelet",
+   "texte": "À Laignelet, une maison de 110 à 140&nbsp;m² se vend en médiane <b>232 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Laignelet"
+  },
+  {
+   "page": "saint-mherve",
+   "texte": "À Saint-M'Hervé, une maison de 110 à 140&nbsp;m² se vend en médiane <b>220 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Saint-M'Hervé"
+  },
+  {
+   "page": "vitre",
+   "texte": "À Vitré, une maison de 80 à 110&nbsp;m² se vend en médiane <b>230 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Vitré"
+  },
+  {
+   "page": "la-chapelle-fleurigne",
+   "texte": "À La Chapelle-Fleurigné, une maison de 80 à 110&nbsp;m² se vend en médiane <b>176 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à La Chapelle-Fleurigné"
+  },
+  {
+   "page": "parigne",
+   "texte": "À Parigné, une maison de 110 à 140&nbsp;m² se vend en médiane <b>215 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Parigné"
+  },
+  {
+   "page": "balaze",
+   "texte": "À Balazé, une maison de 80 à 110&nbsp;m² se vend en médiane <b>171 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Balazé"
+  },
+  {
+   "page": "luitre-dompierre",
+   "texte": "À Luitré-Dompierre, une maison de 80 à 110&nbsp;m² se vend en médiane <b>135 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Luitré-Dompierre"
+  },
+  {
+   "page": "chatillon-en-vendelais",
+   "texte": "À Châtillon-en-Vendelais, une maison de 80 à 110&nbsp;m² se vend en médiane <b>157 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Châtillon-en-Vendelais"
+  },
+  {
+   "page": "erbree",
+   "texte": "À Erbrée, une maison de 80 à 110&nbsp;m² se vend en médiane <b>190 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Erbrée"
+  },
+  {
+   "page": "fougeres",
+   "texte": "À Fougères, une maison de 80 à 110&nbsp;m² se vend en médiane <b>171 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Fougères"
+  },
+  {
+   "page": "la-chapelle-fleurigne",
+   "texte": "À La Chapelle-Fleurigné, une maison de 110 à 140&nbsp;m² se vend en médiane <b>195 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à La Chapelle-Fleurigné"
+  },
+  {
+   "page": "parigne",
+   "texte": "À Parigné, une maison de plus de 140&nbsp;m² se vend en médiane <b>280 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Parigné"
+  },
+  {
+   "page": "balaze",
+   "texte": "À Balazé, une maison de 110 à 140&nbsp;m² se vend en médiane <b>210 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Balazé"
+  },
+  {
+   "page": "luitre-dompierre",
+   "texte": "À Luitré-Dompierre, une maison de 110 à 140&nbsp;m² se vend en médiane <b>165 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Luitré-Dompierre"
+  },
+  {
+   "page": "fougeres",
+   "texte": "À Fougères, une maison de 110 à 140&nbsp;m² se vend en médiane <b>223 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Fougères"
+  },
+  {
+   "page": "lecousse",
+   "texte": "À Lécousse, une maison de 110 à 140&nbsp;m² se vend en médiane <b>259 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Lécousse"
+  },
+  {
+   "page": "romagne",
+   "texte": "À Romagné, une maison de 110 à 140&nbsp;m² se vend en médiane <b>214 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Romagné"
+  },
+  {
+   "page": "vitre",
+   "texte": "À Vitré, une maison de 110 à 140&nbsp;m² se vend en médiane <b>295 000&nbsp;€</b>.",
+   "source": "Ventes signées de juillet 2023 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Vitré"
+  },
+  {
+   "page": "fougeres",
+   "texte": "À Fougères, <b>138 appartements</b> vendus en un an, à <b>1 840&nbsp;€/m²</b> en médiane.",
+   "source": "Ventes signées de juillet 2025 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Fougères"
+  },
+  {
+   "page": "vitre",
+   "texte": "À Vitré, <b>100 appartements</b> vendus en un an, à <b>2 640&nbsp;€/m²</b> en médiane.",
+   "source": "Ventes signées de juillet 2025 à juin 2026, données publiques DVF.",
+   "lien": "Les prix à Vitré"
+  }
+ ]
+}

@@ -92,3 +92,5 @@ footer ul{list-style:none;line-height:2.1}
 }
 @media(max-width:560px){.fcols{grid-template-columns:1fr}.actions{gap:26px}.tab.c5 td:nth-child(3),.tab.c5 th:nth-child(3){display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tab.court{margin-bottom:28px}.tab.court th,.tab.court td{white-space:normal}
+@media(max-width:560px){.tab.court table{font-size:.95rem}.tab.court th,.tab.court td{padding-left:4px;padding-right:4px}}
