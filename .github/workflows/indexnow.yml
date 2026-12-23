@@ -1,0 +1,24 @@
+name: Prévenir Bing des nouveautés (IndexNow)
+on:
+  push:
+    branches: [main]
+    paths: [sitemap.xml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  envoi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Attendre la mise en ligne puis envoyer les adresses
+        run: |
+          sleep 180
+          python3 - <<'PY'
+          import json, re, urllib.request
+          h, k = "www.patricegras-immobilier.fr", "7c1f4be2a95d4e0f8b36d2719ac05e4f"
+          urls = re.findall(r"<loc>(.*?)</loc>", open("sitemap.xml").read())
+          d = json.dumps({"host": h, "key": k, "keyLocation": f"https://{h}/{k}.txt", "urlList": urls}).encode()
+          r = urllib.request.urlopen(urllib.request.Request("https://api.indexnow.org/indexnow", d, {"Content-Type": "application/json; charset=utf-8"}), timeout=60)
+          print(r.status, len(urls), "adresses envoyées")
+          PY
