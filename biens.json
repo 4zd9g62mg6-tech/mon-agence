@@ -1,19 +1,5 @@
 [
  {
-  "ref": 1756886,
-  "type": "Maison",
-  "ville": "Saint-M'Hervé",
-  "prix": 115990,
-  "surface": 65,
-  "terrain": 120,
-  "pieces": 3,
-  "chambres": 2,
-  "accroche": "Côté rue, une maison en pierre bien sage. Côté toit, une tout autre histoire : des poutres sombres, un parquet blond, et cette envie immédiate de tout plaquer pour s'installer là-haut.",
-  "statut": "",
-  "photo_src": "https://cdn.safti.fr/bien-photo/71/56/1756886/239b057a67f0ed5e2ee34960b4f471d486ddc642/g.jpg",
-  "url": "https://www.safti.fr/annonces/achat/maison/saint-m'herve-35500/1756886"
- },
- {
   "ref": 1743122,
   "type": "Maison",
   "ville": "Saint-M'Hervé",
