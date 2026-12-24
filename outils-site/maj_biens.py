@@ -84,7 +84,7 @@ def nb(n):
     return "{:,}".format(int(n)).replace(",", "\u202f")
 
 
-def bloc_html(biens):
+def bloc_html(biens, site="."):
     if not biens:
         return ('<p class="vide">Aucun bien en vente en ce moment. Les prochains seront visibles ici dès leur mise en ligne.'
                 ' <a class="more" href="#estimer">Être prévenu</a></p>')
@@ -101,17 +101,22 @@ def bloc_html(biens):
         img = ('<img src="img/biens/%s.jpg" alt="%s à vendre à %s, %s" loading="lazy" width="800" height="600">'
                % (b["ref"], e(b["type"]), e(b["ville"]), e(", ".join(details))))
         sujet = urllib.parse.quote("Visite : %s, %s € (réf. %s)" % (titre, nb(b["prix"]) if b["prix"] else "", b["ref"]))
+        # vidéo déposée à la main dans media/biens/<ref>.mp4 : lien ajouté tant que le bien est en vente
+        video = ""
+        if os.path.exists(os.path.join(site, "media", "biens", "%s.mp4" % b["ref"])):
+            video = ('<a class="vid" href="media/biens/%s.mp4" data-titre="%s">Voir la vidéo</a>'
+                     % (b["ref"], e(titre)))
         out.append(
             '<article class="bien">'
             '<a class="ph" href="%s" target="_blank" rel="noopener">%s%s</a>'
             '<div class="meta"><h3>%s</h3><span class="prix">%s €</span></div>'
             '<p class="det">%s</p>%s'
-            '<p class="act"><a href="%s" target="_blank" rel="noopener">Voir l\'annonce</a>'
+            '<p class="act">%s<a href="%s" target="_blank" rel="noopener">Voir l\'annonce</a>'
             '<a href="mailto:patrice.gras@safti.fr?subject=%s">Demander une visite</a></p></article>'
             % (e(b["url"]), img, statut, e(titre), nb(b["prix"]) if b["prix"] else "",
                e(" · ".join(details)),
                '<p class="acc">%s</p>' % e(b["accroche"]) if b["accroche"] else "",
-               e(b["url"]), sujet))
+               video, e(b["url"]), sujet))
     out.append("</div>")
     return "".join(out)
 
@@ -133,7 +138,7 @@ def main():
             os.remove(os.path.join(site, "img", "biens", nom))
     with open(os.path.join(site, "biens.json"), "w", encoding="utf-8") as f:
         json.dump(biens, f, ensure_ascii=False, indent=1)
-    bloc = "<!--BIENS-->" + bloc_html(biens) + "<!--/BIENS-->"
+    bloc = "<!--BIENS-->" + bloc_html(biens, site) + "<!--/BIENS-->"
     for p in pages:
         s = open(p, encoding="utf-8").read()
         n = re.sub(r"<!--BIENS-->.*?<!--/BIENS-->", lambda m: bloc, s, flags=re.S)
