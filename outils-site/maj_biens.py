@@ -9,7 +9,7 @@ Usage : python3 maj_biens.py DOSSIER_DU_SITE [page.html ...]
 Sans changement, rien n'est réécrit. En cas d'échec de lecture, le site
 garde la liste précédente et le script s'arrête en erreur (visible dans GitHub).
 """
-import html, json, os, re, sys, urllib.parse, urllib.request
+import html, json, os, re, sys, time, urllib.parse, urllib.request
 
 PAGE = "https://www.safti.fr/votre-conseiller-safti/patrice-gras"
 UA = {"User-Agent": "Mozilla/5.0 (site de Patrice Gras, mise a jour de ses annonces)"}
@@ -124,7 +124,7 @@ def bloc_html(biens, site="."):
 def main():
     site = sys.argv[1]
     pages = sys.argv[2:]
-    biens = [fiche(a) for a in extraire(get(PAGE).decode("utf-8")) if a.get("adType", "vente") == "vente"]
+    biens = [fiche(a) for a in extraire(get(PAGE + "?t=%d" % time.time()).decode("utf-8")) if a.get("adType", "vente") == "vente"]
     os.makedirs(os.path.join(site, "img", "biens"), exist_ok=True)
     for b in biens:
         chemin = os.path.join(site, "img", "biens", "%s.jpg" % b["ref"])
